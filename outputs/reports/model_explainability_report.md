@@ -46,11 +46,11 @@ Permutation importance measures how much the validation ROC-AUC collapses when a
 | shot_body_part_name_Right Foot    |      0.414931 |     1.51427  |
 
 ### Football Interpretation of Learned Weights:
-1. **Distance to Goal ($eta = -1.583$):**
+1. **Distance to Goal ($\beta = -1.583$):**
    - Negative coefficient: each standard deviation increase in distance drastically reduces the log-odds of a goal.
-2. **Angle to Goal ($eta = -0.200$):**
+2. **Angle to Goal ($\beta = -0.200$):**
    - Negative coefficient: wider shooting angles (sharper deviation) reduce the visible goal area between the posts, depressing conversion odds.
-3. **Header Discount (`shot_body_part_name_Head`, $eta = -0.897$):**
+3. **Header Discount (`shot_body_part_name_Head`, $\beta = -0.897$):**
    - The negative weight quantifies the well-known football phenomenon: headers travel slower and have lower directional precision than foot shots from the exact same location.
 4. **Technique Adjustments:**
    - Volleys and diving headers carry distinct risk-reward profiles reflected in their learned weights.

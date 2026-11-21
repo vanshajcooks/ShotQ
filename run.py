@@ -23,7 +23,7 @@ def main():
     print("Running Streamlit server...")
     
     # Use current python executable to invoke streamlit module
-    cmd = [sys.executable, "-m", "streamlit", "run", str(HOME_APP), "--server.headless", "true"]
+    cmd = [sys.executable, "-m", "streamlit", "run", str(HOME_APP)]
     try:
         subprocess.run(cmd, check=True)
     except KeyboardInterrupt:

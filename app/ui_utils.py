@@ -158,7 +158,7 @@ def render_sidebar():
 def load_dataset() -> pd.DataFrame:
     """Load the full deduplicated and cleaned dataset."""
     if not DATA_PATH.exists():
-        st.error(f"Dataset not found at {DATA_PATH}. Please run Phase 1 first.")
+        st.warning("⚠️ **Dataset Not Found on Disk.**\n\nTo download and prepare the zero-leakage StatsBomb dataset, please run in your terminal:\n```bash\npython src/data_loader.py\n```")
         st.stop()
     df = pd.read_parquet(DATA_PATH)
     return df
@@ -171,7 +171,7 @@ def load_models() -> Tuple[Any, Dict[str, Any]]:
     all_path = MODELS_DIR / "all_models.joblib"
     
     if not (best_path.exists() and all_path.exists()):
-        st.error("Model files not found. Please run Phase 3 first.")
+        st.warning("⚠️ **Trained Model Files Not Found on Disk.**\n\nTo train all four models and serialize the production pipelines, please run in your terminal:\n```bash\npython src/train.py\n```")
         st.stop()
         
     best_model = joblib.load(best_path)
