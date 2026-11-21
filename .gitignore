@@ -1,37 +1,93 @@
-# Virtual Environment
+# ==============================================================================
+# ShotIQ — Comprehensive Git Ignore Configuration
+# ==============================================================================
+
+# 1. Virtual Environments
 .venv/
 venv/
 env/
 ENV/
 env.bak/
 venv.bak/
+bin/
+lib/
+include/
 
-# Byte-compiled / optimized / DLL files
+# 2. Python Bytecode & Optimization Caches
 __pycache__/
 *.py[cod]
 *$py.class
 *.so
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
 
-# Data files (StatsBomb shots dataset and processed splits)
+# 3. Data Files & Datasets (Prevent uploading heavy raw & processed datasets)
 data/
+*.csv
 *.parquet
+*.h5
+*.feather
+*.sqlite
+*.db
 
-# Model binaries & checkpoints
+# 4. Model Binaries & Machine Learning Checkpoints
 models/*.joblib
 models/*.pkl
+*.joblib
+*.pkl
 *.pt
 *.pth
+*.onnx
+*.bin
 
-# Jupyter Notebook checkpoints
-.ipynb_checkpoints/
-
-# Logs and temporary files
+# 5. Logs, Diagnostics & Temp Files
 *.log
 *.tmp
+*.bak
+*.swp
+*.swo
+*~
+.cache/
 
-# Operating System & IDE artifacts
+# 6. Jupyter Notebook Checkpoints
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/*
+
+# 7. Testing & Code Coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+
+# 8. Operating System & Local File Artifacts
 .DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
 Thumbs.db
 desktop.ini
+
+# 9. IDEs & Editors
 .vscode/
 .idea/
+*.sublime-project
+*.sublime-workspace
+
+# 10. Streamlit Local Secrets & Runtime State
+.streamlit/secrets.toml
+.streamlit/*.local.toml
