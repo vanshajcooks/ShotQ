@@ -172,8 +172,8 @@ with col_right:
     pitch = VerticalPitch(
         pitch_type="statsbomb",
         half=True,
-        pitch_color=BG_SURFACE,
-        line_color="#2E323D",
+        pitch_color="#FAF9F6",
+        line_color="#CBD5E1",
         linewidth=1.5,
         goal_type="box",
     )
@@ -194,7 +194,7 @@ with col_right:
     )
     pitch.scatter(
         shot_x, shot_y,
-        ax=ax, s=210, color=tier_color, edgecolors="#0C0D0F", linewidth=2.0, zorder=5
+        ax=ax, s=210, color=tier_color, edgecolors="#FFFFFF", linewidth=2.0, zorder=5
     )
 
     ax.annotate(
@@ -207,11 +207,11 @@ with col_right:
         color=TEXT_PRIMARY,
         fontsize=9.5,
         fontweight="bold",
-        bbox=dict(boxstyle="round,pad=0.3", fc="#1B1E24", ec=tier_color, lw=1.0),
+        bbox=dict(boxstyle="round,pad=0.3", fc="#FFFFFF", ec=tier_color, lw=1.0),
     )
 
     ax.legend(
-        loc="upper left", facecolor="#1B1E24", edgecolor="#2E323D",
+        loc="upper left", facecolor="#FFFFFF", edgecolor="#E4E0D8",
         labelcolor=TEXT_PRIMARY, fontsize=9, frameon=True
     )
     st.pyplot(fig, use_container_width=True)

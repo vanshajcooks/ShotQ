@@ -18,23 +18,23 @@ MODELS_DIR = PROJECT_ROOT / "models"
 PLOTS_DIR = PROJECT_ROOT / "outputs" / "plots"
 GITHUB_URL = "https://github.com/vanshajcooks/ShotQ"
 
-# Midnight Obsidian & Electric Volt Palette
-BG_CANVAS = "#07090E"
-BG_SURFACE = "#0F131C"
-BG_ELEVATED = "#161B26"
-BORDER_SUBTLE = "rgba(255, 255, 255, 0.08)"
-BORDER_HEX = "#1E2430"
-TEXT_PRIMARY = "#F5F2EB"
-TEXT_SECONDARY = "#9CA3AF"
-TEXT_MUTED = "#6B7280"
-ACCENT_LIME = "#D4FF33"
-ACCENT_CORAL = "#FF4D4D"
-ACCENT_ICE = "#38BDF8"
-ACCENT_AMBER = "#FFB020"
+# Matchday Editorial Palette (Warm Alabaster, Ink, Pitch Forest, Terracotta)
+BG_CANVAS = "#F7F5F0"
+BG_SURFACE = "#FFFFFF"
+BG_ELEVATED = "#EFECE4"
+BORDER_SUBTLE = "#E4E0D8"
+BORDER_HEX = "#E4E0D8"
+TEXT_PRIMARY = "#141413"
+TEXT_SECONDARY = "#52524E"
+TEXT_MUTED = "#8A8982"
+ACCENT_LIME = "#166534"     # Pitch Forest Green
+ACCENT_CORAL = "#C2410C"    # Heritage Terracotta
+ACCENT_ICE = "#1D4ED8"      # Classic Cobalt
+ACCENT_AMBER = "#B45309"    # Warm Ochre
 
 
 def apply_custom_css():
-    """Injects bespoke Awwwards-inspired typography, atmospheric depth, animations, and navbar styling."""
+    """Injects Matchday Editorial typography, warm paper surfaces, and refined navigation styling."""
     st.markdown(
         '<link rel="preconnect" href="https://fonts.googleapis.com">'
         '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
@@ -48,7 +48,7 @@ def apply_custom_css():
 @keyframes fadeSlideUp {{
     from {{
         opacity: 0;
-        transform: translateY(10px);
+        transform: translateY(8px);
     }}
     to {{
         opacity: 1;
@@ -56,7 +56,7 @@ def apply_custom_css():
     }}
 }}
 
-/* Global Typography Override across every Streamlit widget and container */
+/* Global Typography Override */
 html, body, .stApp, [class*="css"],
 .stMarkdown, .stMarkdown p, .stMarkdown li, .stMarkdown span,
 div[data-testid="stWidgetLabel"] p,
@@ -69,10 +69,7 @@ button, input, textarea, label,
 }}
 
 .stApp {{
-    background:
-        radial-gradient(ellipse 75% 45% at 88% -5%, rgba(212, 255, 51, 0.055), transparent 60%),
-        radial-gradient(ellipse 55% 40% at 8% 100%, rgba(56, 189, 248, 0.04), transparent 55%),
-        {BG_CANVAS} !important;
+    background-color: {BG_CANVAS} !important;
 }}
 
 /* Display Font: Syne */
@@ -95,7 +92,7 @@ h1, h2, h3, .kpi-val, .page-title, .brand-wordmark, .xg-hero-val {{
 
 /* Sidebar & Navigation Rail */
 section[data-testid="stSidebar"] {{
-    background: linear-gradient(180deg, #0B0E16 0%, #07090E 100%) !important;
+    background-color: {BG_ELEVATED} !important;
     border-right: 1px solid {BORDER_SUBTLE} !important;
 }}
 section[data-testid="stSidebar"] div[data-testid="stSidebarContent"] {{
@@ -123,17 +120,17 @@ section[data-testid="stSidebar"] [data-testid="stSidebarNav"] a {{
     font-size: 0.88rem;
     font-weight: 500;
     color: {TEXT_SECONDARY} !important;
-    border-left: 2px solid transparent;
+    border-left: 3px solid transparent;
     transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }}
 section[data-testid="stSidebar"] [data-testid="stSidebarNav"] a:hover {{
-    background-color: rgba(255, 255, 255, 0.04) !important;
+    background-color: rgba(20, 20, 19, 0.04) !important;
     color: {TEXT_PRIMARY} !important;
     transform: translateX(3px);
 }}
 section[data-testid="stSidebar"] [data-testid="stSidebarNav"] a[aria-current="page"] {{
-    background: linear-gradient(90deg, rgba(212, 255, 51, 0.12) 0%, rgba(212, 255, 51, 0.02) 100%) !important;
-    border-left: 2px solid {ACCENT_LIME} !important;
+    background-color: rgba(22, 101, 52, 0.08) !important;
+    border-left: 3px solid {ACCENT_LIME} !important;
     color: {TEXT_PRIMARY} !important;
 }}
 section[data-testid="stSidebar"] [data-testid="stSidebarNav"] a[aria-current="page"] span {{
@@ -150,7 +147,7 @@ section[data-testid="stSidebar"] div[data-testid="stSidebarUserContent"] {{
     border-bottom: 1px solid {BORDER_SUBTLE};
     padding-bottom: 1.25rem;
     margin-bottom: 1.75rem;
-    animation: fadeSlideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation: fadeSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
 }}
 .page-eyebrow {{
     font-size: 0.7rem;
@@ -187,20 +184,19 @@ section[data-testid="stSidebar"] div[data-testid="stSidebarUserContent"] {{
     margin-bottom: 0.85rem;
 }}
 
-/* Glassmorphic KPI Cards */
+/* Crisp Editorial Paper Cards */
 .kpi-card {{
-    background: linear-gradient(180deg, rgba(22, 27, 38, 0.78) 0%, rgba(13, 17, 25, 0.92) 100%);
-    backdrop-filter: blur(12px);
+    background-color: {BG_SURFACE};
     border: 1px solid {BORDER_SUBTLE};
     border-radius: 10px;
     padding: 18px 20px;
-    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28);
-    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease;
-    animation: fadeSlideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+    box-shadow: 0 1px 3px rgba(20, 20, 19, 0.04), 0 4px 12px rgba(20, 20, 19, 0.02);
+    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease;
+    animation: fadeSlideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
 }}
 .kpi-card:hover {{
     transform: translateY(-2px);
-    border-color: rgba(212, 255, 51, 0.28);
+    border-color: #CFCAC0;
 }}
 .kpi-label {{
     color: {TEXT_MUTED};
@@ -226,23 +222,23 @@ section[data-testid="stSidebar"] div[data-testid="stSidebarUserContent"] {{
 
 /* Elevated Cards for Predictor */
 .glass-card {{
-    background: linear-gradient(180deg, rgba(22, 27, 38, 0.82) 0%, rgba(13, 17, 25, 0.95) 100%);
-    backdrop-filter: blur(14px);
+    background-color: {BG_SURFACE};
     border: 1px solid {BORDER_SUBTLE};
     border-radius: 12px;
-    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.35);
-    animation: fadeSlideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+    box-shadow: 0 2px 6px rgba(20, 20, 19, 0.04), 0 8px 24px rgba(20, 20, 19, 0.04);
+    animation: fadeSlideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
 }}
 .consensus-card {{
-    background: linear-gradient(180deg, rgba(22, 27, 38, 0.72) 0%, rgba(13, 17, 25, 0.90) 100%);
+    background-color: {BG_SURFACE};
     border: 1px solid {BORDER_SUBTLE};
     border-radius: 10px;
     padding: 12px 14px;
     margin-bottom: 8px;
+    box-shadow: 0 1px 2px rgba(20, 20, 19, 0.03);
     transition: border-color 0.2s ease, transform 0.2s ease;
 }}
 .consensus-card:hover {{
-    border-color: rgba(212, 255, 51, 0.3);
+    border-color: #CFCAC0;
     transform: translateY(-1px);
 }}
 
@@ -254,8 +250,8 @@ section[data-testid="stSidebar"] div[data-testid="stSidebarUserContent"] {{
     gap: 8px;
     width: 100%;
     padding: 9px 14px;
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid {BORDER_SUBTLE};
+    background-color: {BG_SURFACE};
+    border: 1px solid #D6D1C7;
     border-radius: 8px;
     color: {TEXT_PRIMARY} !important;
     text-decoration: none !important;
@@ -264,7 +260,7 @@ section[data-testid="stSidebar"] div[data-testid="stSidebarUserContent"] {{
     transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }}
 .github-link:hover {{
-    background: rgba(212, 255, 51, 0.08);
+    background-color: {BG_SURFACE};
     border-color: {ACCENT_LIME};
     color: {ACCENT_LIME} !important;
     transform: translateY(-1px);
@@ -325,7 +321,7 @@ def render_page_header(eyebrow: str, title: str, subtitle: str):
 
 
 def style_plotly_fig(fig, height: int = 340, margin: dict = None):
-    """Applies Midnight Obsidian & Electric Volt styling to Plotly figures."""
+    """Applies Matchday Editorial styling to Plotly figures."""
     if margin is None:
         margin = dict(t=24, b=28, l=28, r=24)
     fig.update_layout(
@@ -334,7 +330,7 @@ def style_plotly_fig(fig, height: int = 340, margin: dict = None):
         font=dict(family="DM Sans, sans-serif", color=TEXT_PRIMARY, size=12),
         height=height,
         margin=margin,
-        hoverlabel=dict(bgcolor=BG_ELEVATED, bordercolor=BORDER_HEX, font_color=TEXT_PRIMARY),
+        hoverlabel=dict(bgcolor=BG_SURFACE, bordercolor=BORDER_HEX, font_color=TEXT_PRIMARY),
     )
     return fig
 
@@ -392,7 +388,7 @@ def load_metrics() -> Tuple[Dict[str, Any], Dict[str, Any]]:
 
 
 def render_kpi(col, title: str, value: str, subtitle: str = "", value_color: str = TEXT_PRIMARY):
-    """Render a glassmorphic KPI card in the specified Streamlit column."""
+    """Render a crisp editorial KPI card in the specified Streamlit column."""
     with col:
         sub_html = f'<div class="kpi-sub">{subtitle}</div>' if subtitle else ""
         st.html(f"""

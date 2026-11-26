@@ -94,13 +94,13 @@ def render_overview():
             labels=["Non-Goal", "Goal"],
             values=[total_non_goals, total_goals],
             hole=0.64,
-            marker=dict(colors=["#23262D", ACCENT_LIME], line=dict(color=BG_SURFACE, width=2)),
+            marker=dict(colors=["#E4E0D8", ACCENT_LIME], line=dict(color=BG_SURFACE, width=2)),
             textinfo="percent",
             hovertemplate="%{label}: %{value:,} (%{percent})<extra></extra>",
             textfont=dict(color=TEXT_PRIMARY, size=12),
         )])
         donut_fig.add_annotation(
-            text=f"<b>{conversion_rate:.1f}%</b><br><span style='font-size:11px;color:#9CA3AF'>Goal Rate</span>",
+            text=f"<b>{conversion_rate:.1f}%</b><br><span style='font-size:11px;color:#52524E'>Goal Rate</span>",
             x=0.5, y=0.5, showarrow=False, font=dict(family="Syne", size=22, color=TEXT_PRIMARY)
         )
         style_plotly_fig(donut_fig, height=320, margin=dict(t=16, b=16, l=16, r=16))
@@ -118,14 +118,14 @@ def render_overview():
         color_map = {
             "Goal": ACCENT_LIME,
             "Saved": ACCENT_ICE,
-            "Off T": "#525866",
-            "Blocked": "#3A3F4B",
-            "Wayward": "#2A2E37",
+            "Off T": "#94A3B8",
+            "Blocked": "#CBD5E1",
+            "Wayward": "#E2E8F0",
             "Post": ACCENT_CORAL,
             "Saved Off Target": ACCENT_ICE,
             "Saved to Post": ACCENT_CORAL,
         }
-        bar_colors = [color_map.get(o, "#3A3F4B") for o in outcome_counts["Outcome"]]
+        bar_colors = [color_map.get(o, "#94A3B8") for o in outcome_counts["Outcome"]]
 
         outcome_fig = go.Figure(go.Bar(
             x=outcome_counts["Count"],
@@ -156,8 +156,8 @@ def render_overview():
         x=comp_stats["competition_name"],
         y=comp_stats["total_shots"],
         name="Total Shots",
-        marker_color="#23262D",
-        marker_line=dict(color="#3A3F4B", width=1),
+        marker_color="#E4E0D8",
+        marker_line=dict(color="#CFCAC0", width=1),
         yaxis="y1",
         hovertemplate="%{x}<br>Shots: %{y:,}<extra></extra>",
     ))

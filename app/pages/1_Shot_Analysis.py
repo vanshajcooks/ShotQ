@@ -67,8 +67,8 @@ def render_pitch_pngs(sel_comp: str, outcome_filter: str, sel_bp: str, sample_li
     pitch = VerticalPitch(
         pitch_type="statsbomb",
         half=True,
-        pitch_color=BG_SURFACE,
-        line_color="#2E323D",
+        pitch_color="#FAF9F6",
+        line_color="#CBD5E1",
         linewidth=1.4,
         goal_type="box",
     )
@@ -82,17 +82,17 @@ def render_pitch_pngs(sel_comp: str, outcome_filter: str, sel_bp: str, sample_li
         if len(non_goals) > 0:
             pitch.scatter(
                 non_goals["x"], non_goals["y"],
-                ax=ax_pitch, s=22, color="#5C606B", alpha=0.30, edgecolors="none", label="Non-Goal"
+                ax=ax_pitch, s=22, color="#94A3B8", alpha=0.35, edgecolors="none", label="Non-Goal"
             )
         if len(goals) > 0:
             pitch.scatter(
                 goals["x"], goals["y"],
-                ax=ax_pitch, s=62, color=ACCENT_LIME, edgecolors="#07090E", linewidth=0.8,
+                ax=ax_pitch, s=62, color=ACCENT_LIME, edgecolors="#FFFFFF", linewidth=0.8,
                 marker="o", alpha=0.92, label="Goal"
             )
 
     ax_pitch.legend(
-        loc="upper left", facecolor="#161B26", edgecolor="#2E323D",
+        loc="upper left", facecolor="#FFFFFF", edgecolor="#E4E0D8",
         labelcolor=TEXT_PRIMARY, fontsize=9, frameon=True
     )
     ax_pitch.set_title(f"{len(sample_sub):,} Sampled Shots", color=TEXT_SECONDARY, fontsize=10.5, pad=8)
@@ -104,8 +104,8 @@ def render_pitch_pngs(sel_comp: str, outcome_filter: str, sel_bp: str, sample_li
     pitch2 = VerticalPitch(
         pitch_type="statsbomb",
         half=True,
-        pitch_color=BG_SURFACE,
-        line_color="#2E323D",
+        pitch_color="#FAF9F6",
+        line_color="#CBD5E1",
         linewidth=1.4,
         goal_type="box",
     )
@@ -117,7 +117,7 @@ def render_pitch_pngs(sel_comp: str, outcome_filter: str, sel_bp: str, sample_li
         try:
             pitch2.kdeplot(
                 kde_sample["x"], kde_sample["y"],
-                ax=ax_kde, cmap="inferno", fill=True, levels=25, thresh=0.05, alpha=0.85
+                ax=ax_kde, cmap="YlGn", fill=True, levels=25, thresh=0.05, alpha=0.85
             )
         except Exception:
             pitch2.scatter(kde_sample["x"], kde_sample["y"], ax=ax_kde, color=ACCENT_LIME, alpha=0.1)
@@ -203,8 +203,8 @@ with col_g1:
         x=grouped_dist["mid_distance"],
         y=grouped_dist["total_shots"],
         name="Shot Volume",
-        marker_color="#23262D",
-        marker_line=dict(color="#3A3F4B", width=1),
+        marker_color="#E4E0D8",
+        marker_line=dict(color="#CFCAC0", width=1),
         yaxis="y1",
     ))
     fig_dist.add_trace(go.Scatter(
@@ -232,8 +232,8 @@ with col_g2:
         x=grouped_ang["mid_angle"],
         y=grouped_ang["total_shots"],
         name="Shot Volume",
-        marker_color="#23262D",
-        marker_line=dict(color="#3A3F4B", width=1),
+        marker_color="#E4E0D8",
+        marker_line=dict(color="#CFCAC0", width=1),
         yaxis="y1",
     ))
     fig_ang.add_trace(go.Scatter(
