@@ -32,14 +32,14 @@ from app.ui_utils import (
 from src.predict import format_shot_input, predict_shot_probability, interpret_shot_quality
 from src.feature_engineering import POST_BOTTOM_Y, POST_TOP_Y, GOAL_CENTER_X, GOAL_CENTER_Y
 
-st.set_page_config(
-    page_title="ShotIQ | Shot Predictor",
-    layout="wide",
-    initial_sidebar_state="expanded",
-)
-
-apply_custom_css()
-render_sidebar()
+if not st.session_state.get("_shotiq_shell"):
+    st.set_page_config(
+        page_title="ShotIQ | Shot Predictor",
+        layout="wide",
+        initial_sidebar_state="expanded",
+    )
+    apply_custom_css()
+    render_sidebar()
 
 render_page_header(
     "04 / LIVE INFERENCE",

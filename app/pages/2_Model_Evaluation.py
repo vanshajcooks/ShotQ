@@ -26,14 +26,14 @@ from app.ui_utils import (
     ACCENT_ICE,
 )
 
-st.set_page_config(
-    page_title="ShotIQ | Model Evaluation",
-    layout="wide",
-    initial_sidebar_state="expanded",
-)
-
-apply_custom_css()
-render_sidebar()
+if not st.session_state.get("_shotiq_shell"):
+    st.set_page_config(
+        page_title="ShotIQ | Model Evaluation",
+        layout="wide",
+        initial_sidebar_state="expanded",
+    )
+    apply_custom_css()
+    render_sidebar()
 
 render_page_header(
     "03 / MODEL BENCHMARK",

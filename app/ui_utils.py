@@ -339,16 +339,32 @@ def style_plotly_fig(fig, height: int = 340, margin: dict = None):
     return fig
 
 
-@st.cache_data
+UI_DATASET_COLS = [
+    "competition_name",
+    "season_name",
+    "team",
+    "match_id",
+    "is_goal",
+    "shot_outcome_name",
+    "shot_body_part_name",
+    "shot_technique_name",
+    "x",
+    "y",
+    "distance_to_goal",
+    "angle_to_goal",
+]
+
+
+@st.cache_data(show_spinner=False)
 def load_dataset() -> pd.DataFrame:
-    """Load the full deduplicated and cleaned dataset."""
+    """Load only dashboard-required columns from the cleaned dataset."""
     if not DATA_PATH.exists():
         st.warning("Dataset not found on disk. Run `python src/data_loader.py` to download and prepare the data.")
         st.stop()
-    return pd.read_parquet(DATA_PATH)
+    return pd.read_parquet(DATA_PATH, columns=UI_DATASET_COLS)
 
 
-@st.cache_resource
+@st.cache_resource(show_spinner=False)
 def load_models() -> Tuple[Any, Dict[str, Any]]:
     """Load the champion model pipeline and all trained pipelines."""
     best_path = MODELS_DIR / "best_model.joblib"
@@ -361,7 +377,7 @@ def load_models() -> Tuple[Any, Dict[str, Any]]:
     return joblib.load(best_path), joblib.load(all_path)
 
 
-@st.cache_data
+@st.cache_data(show_spinner=False)
 def load_metrics() -> Tuple[Dict[str, Any], Dict[str, Any]]:
     """Load model performance metrics and explainability data."""
     metrics_path = MODELS_DIR / "model_metrics.json"

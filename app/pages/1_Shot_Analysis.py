@@ -2,6 +2,7 @@
 app/pages/1_Shot_Analysis.py - ShotIQ Spatial & Contextual Shot Analysis
 """
 
+import io
 import sys
 from pathlib import Path
 import streamlit as st
@@ -29,17 +30,16 @@ from app.ui_utils import (
     ACCENT_LIME,
     ACCENT_CORAL,
     ACCENT_ICE,
-    ACCENT_AMBER,
 )
 
-st.set_page_config(
-    page_title="ShotIQ | Shot Analysis",
-    layout="wide",
-    initial_sidebar_state="expanded",
-)
-
-apply_custom_css()
-render_sidebar()
+if not st.session_state.get("_shotiq_shell"):
+    st.set_page_config(
+        page_title="ShotIQ | Shot Analysis",
+        layout="wide",
+        initial_sidebar_state="expanded",
+    )
+    apply_custom_css()
+    render_sidebar()
 
 render_page_header(
     "02 / SPATIAL ANALYTICS",
@@ -48,6 +48,119 @@ render_page_header(
 )
 
 df = load_dataset()
+
+
+@st.cache_data(show_spinner=False)
+def render_pitch_pngs(sel_comp: str, outcome_filter: str, sel_bp: str, sample_limit: int):
+    """Render and cache both pitch visualizations as PNG bytes for instant page switches."""
+    sub = df
+    if sel_comp != "All Competitions":
+        sub = sub[sub["competition_name"] == sel_comp]
+    if outcome_filter == "Goals Only":
+        sub = sub[sub["is_goal"] == 1]
+    elif outcome_filter == "Non-Goals Only":
+        sub = sub[sub["is_goal"] == 0]
+    if sel_bp != "All Body Parts":
+        sub = sub[sub["shot_body_part_name"] == sel_bp]
+
+    # 1. Shot Map
+    pitch = VerticalPitch(
+        pitch_type="statsbomb",
+        half=True,
+        pitch_color=BG_SURFACE,
+        line_color="#2E323D",
+        linewidth=1.4,
+        goal_type="box",
+    )
+    fig_pitch, ax_pitch = pitch.draw(figsize=(7.2, 5.8))
+    fig_pitch.patch.set_facecolor(BG_SURFACE)
+
+    sample_sub = sub.sample(n=min(sample_limit, len(sub)), random_state=42) if len(sub) > 0 else sub
+    if len(sample_sub) > 0:
+        non_goals = sample_sub[sample_sub["is_goal"] == 0]
+        goals = sample_sub[sample_sub["is_goal"] == 1]
+        if len(non_goals) > 0:
+            pitch.scatter(
+                non_goals["x"], non_goals["y"],
+                ax=ax_pitch, s=22, color="#5C606B", alpha=0.30, edgecolors="none", label="Non-Goal"
+            )
+        if len(goals) > 0:
+            pitch.scatter(
+                goals["x"], goals["y"],
+                ax=ax_pitch, s=62, color=ACCENT_LIME, edgecolors="#07090E", linewidth=0.8,
+                marker="o", alpha=0.92, label="Goal"
+            )
+
+    ax_pitch.legend(
+        loc="upper left", facecolor="#161B26", edgecolor="#2E323D",
+        labelcolor=TEXT_PRIMARY, fontsize=9, frameon=True
+    )
+    ax_pitch.set_title(f"{len(sample_sub):,} Sampled Shots", color=TEXT_SECONDARY, fontsize=10.5, pad=8)
+    buf_map = io.BytesIO()
+    fig_pitch.savefig(buf_map, format="png", dpi=110, bbox_inches="tight", facecolor=BG_SURFACE)
+    plt.close(fig_pitch)
+
+    # 2. KDE Density Heatmap (2500 sample + 25 levels for fast rendering)
+    pitch2 = VerticalPitch(
+        pitch_type="statsbomb",
+        half=True,
+        pitch_color=BG_SURFACE,
+        line_color="#2E323D",
+        linewidth=1.4,
+        goal_type="box",
+    )
+    fig_kde, ax_kde = pitch2.draw(figsize=(7.2, 5.8))
+    fig_kde.patch.set_facecolor(BG_SURFACE)
+
+    kde_sample = sub.sample(n=min(2500, len(sub)), random_state=42) if len(sub) > 0 else sub
+    if len(kde_sample) > 50:
+        try:
+            pitch2.kdeplot(
+                kde_sample["x"], kde_sample["y"],
+                ax=ax_kde, cmap="inferno", fill=True, levels=25, thresh=0.05, alpha=0.85
+            )
+        except Exception:
+            pitch2.scatter(kde_sample["x"], kde_sample["y"], ax=ax_kde, color=ACCENT_LIME, alpha=0.1)
+
+    ax_kde.set_title("Shot Concentration Zones", color=TEXT_SECONDARY, fontsize=10.5, pad=8)
+    buf_kde = io.BytesIO()
+    fig_kde.savefig(buf_kde, format="png", dpi=110, bbox_inches="tight", facecolor=BG_SURFACE)
+    plt.close(fig_kde)
+
+    return buf_map.getvalue(), buf_kde.getvalue()
+
+
+@st.cache_data(show_spinner=False)
+def compute_geometry_and_execution(_df: pd.DataFrame):
+    """Pre-aggregate distance, angle, body part, and technique statistics once."""
+    bins = np.arange(0, 46, 2.5)
+    dist_bin = pd.cut(_df["distance_to_goal"], bins=bins)
+    grouped_dist = _df.groupby(dist_bin, observed=True).agg(
+        total_shots=("is_goal", "count"),
+        conversion_rate=("is_goal", lambda x: x.mean() * 100),
+        mid_distance=("distance_to_goal", "mean"),
+    ).dropna().reset_index(drop=True)
+
+    ang_bins = np.arange(0, 95, 5)
+    ang_bin = pd.cut(_df["angle_to_goal"], bins=ang_bins)
+    grouped_ang = _df.groupby(ang_bin, observed=True).agg(
+        total_shots=("is_goal", "count"),
+        conversion_rate=("is_goal", lambda x: x.mean() * 100),
+        mid_angle=("angle_to_goal", "mean"),
+    ).dropna().reset_index(drop=True)
+
+    bp_data = _df.groupby("shot_body_part_name", observed=True).agg(
+        shots=("is_goal", "count"),
+        conversion=("is_goal", lambda x: x.mean() * 100),
+    ).reset_index().sort_values("conversion", ascending=False)
+
+    tech_data = _df.groupby("shot_technique_name", observed=True).agg(
+        shots=("is_goal", "count"),
+        conversion=("is_goal", lambda x: x.mean() * 100),
+    ).reset_index().sort_values("conversion", ascending=True)
+
+    return grouped_dist, grouped_ang, bp_data, tech_data
+
 
 # Inline Filter Bar
 f1, f2, f3, f4 = st.columns([1.2, 1.2, 1, 1])
@@ -62,111 +175,29 @@ with f3:
 with f4:
     sample_limit = st.slider("Map Sample Size", min_value=500, max_value=5000, value=2000, step=500)
 
-filtered_df = df.copy()
-if sel_comp != "All Competitions":
-    filtered_df = filtered_df[filtered_df["competition_name"] == sel_comp]
-if outcome_filter == "Goals Only":
-    filtered_df = filtered_df[filtered_df["is_goal"] == 1]
-elif outcome_filter == "Non-Goals Only":
-    filtered_df = filtered_df[filtered_df["is_goal"] == 0]
-if sel_bp != "All Body Parts":
-    filtered_df = filtered_df[filtered_df["shot_body_part_name"] == sel_bp]
-
 st.markdown("<div style='height: 14px;'></div>", unsafe_allow_html=True)
+
+map_bytes, kde_bytes = render_pitch_pngs(sel_comp, outcome_filter, sel_bp, sample_limit)
 
 # Row 1: Pitch Maps
 col_pitch1, col_pitch2 = st.columns(2, gap="medium")
-
 with col_pitch1:
     st.markdown('<div class="section-label">Attacking Half-Pitch Shot Map</div>', unsafe_allow_html=True)
-    pitch = VerticalPitch(
-        pitch_type="statsbomb",
-        half=True,
-        pitch_color=BG_SURFACE,
-        line_color="#2E323D",
-        linewidth=1.4,
-        goal_type="box",
-    )
-    fig_pitch, ax_pitch = pitch.draw(figsize=(7.5, 6.2))
-    fig_pitch.patch.set_facecolor(BG_SURFACE)
-
-    sample_sub = (
-        filtered_df.sample(n=min(sample_limit, len(filtered_df)), random_state=42)
-        if len(filtered_df) > 0
-        else filtered_df
-    )
-
-    if len(sample_sub) > 0:
-        non_goals = sample_sub[sample_sub["is_goal"] == 0]
-        goals = sample_sub[sample_sub["is_goal"] == 1]
-
-        if len(non_goals) > 0:
-            pitch.scatter(
-                non_goals["x"], non_goals["y"],
-                ax=ax_pitch, s=22, color="#5C606B", alpha=0.30, edgecolors="none", label="Non-Goal"
-            )
-        if len(goals) > 0:
-            pitch.scatter(
-                goals["x"], goals["y"],
-                ax=ax_pitch, s=62, color=ACCENT_LIME, edgecolors="#0C0D0F", linewidth=0.8,
-                marker="o", alpha=0.92, label="Goal"
-            )
-
-    ax_pitch.legend(
-        loc="upper left", facecolor="#1B1E24", edgecolor="#2E323D",
-        labelcolor=TEXT_PRIMARY, fontsize=9, frameon=True
-    )
-    ax_pitch.set_title(f"{len(sample_sub):,} Sampled Shots", color=TEXT_SECONDARY, fontsize=10.5, pad=8)
-    st.pyplot(fig_pitch, use_container_width=True)
-    plt.close(fig_pitch)
+    st.image(map_bytes, use_container_width=True)
 
 with col_pitch2:
     st.markdown('<div class="section-label">Spatial Shot Density Heatmap</div>', unsafe_allow_html=True)
-    pitch2 = VerticalPitch(
-        pitch_type="statsbomb",
-        half=True,
-        pitch_color=BG_SURFACE,
-        line_color="#2E323D",
-        linewidth=1.4,
-        goal_type="box",
-    )
-    fig_kde, ax_kde = pitch2.draw(figsize=(7.5, 6.2))
-    fig_kde.patch.set_facecolor(BG_SURFACE)
-
-    kde_sample = (
-        filtered_df.sample(n=min(5000, len(filtered_df)), random_state=42)
-        if len(filtered_df) > 0
-        else filtered_df
-    )
-    if len(kde_sample) > 50:
-        try:
-            pitch2.kdeplot(
-                kde_sample["x"], kde_sample["y"],
-                ax=ax_kde, cmap="inferno", fill=True, levels=60, thresh=0.05, alpha=0.85
-            )
-        except Exception:
-            pitch2.scatter(kde_sample["x"], kde_sample["y"], ax=ax_kde, color=ACCENT_LIME, alpha=0.1)
-
-    ax_kde.set_title("Shot Concentration Zones", color=TEXT_SECONDARY, fontsize=10.5, pad=8)
-    st.pyplot(fig_kde, use_container_width=True)
-    plt.close(fig_kde)
+    st.image(kde_bytes, use_container_width=True)
 
 st.markdown("<div style='height: 18px;'></div>", unsafe_allow_html=True)
+
+grouped_dist, grouped_ang, bp_data, tech_data = compute_geometry_and_execution(df)
 
 # Row 2: Distance & Angle Decay
 col_g1, col_g2 = st.columns(2, gap="medium")
 
 with col_g1:
     st.markdown('<div class="section-label">Distance to Goal vs. Conversion Rate</div>', unsafe_allow_html=True)
-    df_dist = df.copy()
-    bins = np.arange(0, 46, 2.5)
-    df_dist["dist_bin"] = pd.cut(df_dist["distance_to_goal"], bins=bins)
-    grouped_dist = df_dist.groupby("dist_bin", observed=True).agg(
-        total_shots=("is_goal", "count"),
-        conversion_rate=("is_goal", lambda x: x.mean() * 100),
-        mid_distance=("distance_to_goal", "mean"),
-    ).dropna().reset_index()
-
     fig_dist = go.Figure()
     fig_dist.add_trace(go.Bar(
         x=grouped_dist["mid_distance"],
@@ -196,15 +227,6 @@ with col_g1:
 
 with col_g2:
     st.markdown('<div class="section-label">Angle Deviation vs. Conversion Rate</div>', unsafe_allow_html=True)
-    df_ang = df.copy()
-    ang_bins = np.arange(0, 95, 5)
-    df_ang["ang_bin"] = pd.cut(df_ang["angle_to_goal"], bins=ang_bins)
-    grouped_ang = df_ang.groupby("ang_bin", observed=True).agg(
-        total_shots=("is_goal", "count"),
-        conversion_rate=("is_goal", lambda x: x.mean() * 100),
-        mid_angle=("angle_to_goal", "mean"),
-    ).dropna().reset_index()
-
     fig_ang = go.Figure()
     fig_ang.add_trace(go.Bar(
         x=grouped_ang["mid_angle"],
@@ -239,11 +261,6 @@ col_b1, col_b2 = st.columns(2, gap="medium")
 
 with col_b1:
     st.markdown('<div class="section-label">Conversion Rate by Body Part</div>', unsafe_allow_html=True)
-    bp_data = df.groupby("shot_body_part_name").agg(
-        shots=("is_goal", "count"),
-        conversion=("is_goal", lambda x: x.mean() * 100),
-    ).reset_index().sort_values("conversion", ascending=False)
-
     fig_bp = go.Figure(go.Bar(
         x=bp_data["shot_body_part_name"],
         y=bp_data["conversion"],
@@ -263,11 +280,6 @@ with col_b1:
 
 with col_b2:
     st.markdown('<div class="section-label">Conversion Rate by Technique</div>', unsafe_allow_html=True)
-    tech_data = df.groupby("shot_technique_name").agg(
-        shots=("is_goal", "count"),
-        conversion=("is_goal", lambda x: x.mean() * 100),
-    ).reset_index().sort_values("conversion", ascending=True)
-
     fig_tech = go.Figure(go.Bar(
         y=tech_data["shot_technique_name"],
         x=tech_data["conversion"],
