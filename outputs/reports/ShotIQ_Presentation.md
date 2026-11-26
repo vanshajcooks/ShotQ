@@ -1,4 +1,4 @@
-# ShotIQ — Presentation Deck & Defense Outline
+# ShotIQ: Presentation Deck & Defense Outline
 
 **Football Shot Goal Probability Prediction Using Machine Learning (xG Approach)**  
 *College Project Presentation & Technical Defense*  
@@ -7,7 +7,7 @@
 ---
 
 ## Slide 1: Title Slide
-### ⚽ ShotIQ: Football Shot Goal Probability Prediction
+### ShotIQ: Football Shot Goal Probability Prediction
 **Subtitle:** Understand Every Shot. Predict Every Opportunity.  
 - **ML Task:** Supervised Binary Classification & Probability Calibration  
 - **Technology Stack:** Python, Scikit-learn, Streamlit, Pandas, NumPy, Plotly, mplsoccer, Joblib  
@@ -16,7 +16,7 @@
 
 ---
 
-## Slide 2: Problem Formulation — What is Expected Goals (xG)?
+## Slide 2: Problem Formulation: What is Expected Goals (xG)?
 - **The Core Problem:** Traditional football statistics (shots on goal) treat all attempts identically: a 35-yard desperate strike is counted the same as a 2-yard tap-in.
 - **The Solution (xG):** Estimates the historical conditional probability $P(\text{Goal} = 1 \mid \mathbf{x}) \in [0, 1]$ based on spatial, biomechanical, and contextual characteristics.
 - **Key Challenges:**
@@ -25,7 +25,7 @@
 
 ---
 
-## Slide 3: The Critical Discovery — Data Leakage in Default Splits
+## Slide 3: The Critical Discovery: Data Leakage in Default Splits
 - **Audit Finding:** The raw Hugging Face dataset partitions (`ClementeH/statsbomb-open-data-shots`) had **100% match overlap** between training, validation, and testing sets!
   - Train: 3,464 matches (100% of dataset).
   - Validation: 3,152 matches (all in Train).
@@ -73,7 +73,7 @@ Evaluated on 13,205 unseen validation shots across matches never seen during tra
 
 | Model | Architecture | ROC-AUC | PR-AUC | Brier Score (↓) | Log Loss (↓) | F1 Score | Train Time |
 |---|---|---|---|---|---|---|---|
-| **Gradient Boosting** ⭐ | Ensemble Boosting (150 trees) | **0.8068** | **0.4286** | **0.0789** | **0.2753** | **0.2994** | 9.53s |
+| **Gradient Boosting**  | Ensemble Boosting (150 trees) | **0.8068** | **0.4286** | **0.0789** | **0.2753** | **0.2994** | 9.53s |
 | **Logistic Regression** | Linear / Convex baseline | 0.8014 | 0.4164 | 0.0801 | 0.2800 | 0.2565 | **0.26s** |
 | **Random Forest** | Ensemble Bagging (150 trees) | 0.7982 | 0.4145 | 0.0811 | 0.2838 | 0.1820 | 0.54s |
 | **Decision Tree** | Regularized tree (depth=6) | 0.7824 | 0.3689 | 0.0814 | 0.2845 | 0.2763 | 0.22s |
@@ -90,7 +90,7 @@ Evaluated **strictly once** on the 13,097 held-out test shots:
 
 ---
 
-## Slide 9: Model Explainability — What Drives Goal Probability?
+## Slide 9: Model Explainability: What Drives Goal Probability?
 - **Permutation Importance (ROC-AUC drop when feature is shuffled):**
   1. `distance_to_goal`: **-0.2787 drop** (The undisputed #1 predictor; without distance, model collapses to random chance).
   2. `shot_body_part_name`: **-0.0306 drop** (Foot vs Header mechanics).

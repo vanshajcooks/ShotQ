@@ -1,4 +1,4 @@
-# ShotIQ — Phase 4 Model Explainability & Interpretability Report
+# ShotIQ: Phase 4 Model Explainability & Interpretability Report
 
 ## 1. Executive Summary
 This report analyzes the mechanical decision rules learned by the machine learning models. We examine:
@@ -78,7 +78,7 @@ Permutation importance measures how much the validation ROC-AUC collapses when a
 ---
 
 ## 5. Artifacts Generated in `outputs/plots/`
-1. `explainability_logistic_regression_coefficients.png` — Visualized positive and negative log-odds bars.
-2. `explainability_tree_feature_importance.png` — Relative MDI feature rankings for the champion model.
-3. `explainability_permutation_importance.png` — Validation ROC-AUC drop error bars.
-4. `explainability_calibration_analysis.png` — Reliability curve + probability distribution histogram.
+1. `explainability_logistic_regression_coefficients.png`: Visualized positive and negative log-odds bars.
+2. `explainability_tree_feature_importance.png`: Relative MDI feature rankings for the champion model.
+3. `explainability_permutation_importance.png`: Validation ROC-AUC drop error bars.
+4. `explainability_calibration_analysis.png`: Reliability curve + probability distribution histogram.

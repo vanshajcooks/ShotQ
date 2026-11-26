@@ -22,10 +22,10 @@ This project develops **ShotIQ**, an end-to-end machine learning system and inte
 
 ---
 
-# CHAPTER 1 — INTRODUCTION & PROBLEM FORMULATION
+# CHAPTER 1: INTRODUCTION & PROBLEM FORMULATION
 
 ### 1.1 Context and Motivation
-Traditional football performance metrics—such as raw shots on target or total shot count—are notoriously deceptive. A speculative 35-yard strike counted equally alongside a 3-yard open tap-in, distorting performance evaluation, player scouting, and tactical reviews. To resolve this deficiency, quantitative analysts introduced the **Expected Goals (xG)** framework. By evaluating historical finishing rates across tens of thousands of comparable situations, an xG model assigns each shot event a continuous probability $P(\text{Goal} = 1 \mid \mathbf{x}) \in [0, 1]$.
+Traditional football performance metrics - such as raw shots on target or total shot count - are notoriously deceptive. A speculative 35-yard strike counted equally alongside a 3-yard open tap-in, distorting performance evaluation, player scouting, and tactical reviews. To resolve this deficiency, quantitative analysts introduced the **Expected Goals (xG)** framework. By evaluating historical finishing rates across tens of thousands of comparable situations, an xG model assigns each shot event a continuous probability $P(\text{Goal} = 1 \mid \mathbf{x}) \in [0, 1]$.
 
 ### 1.2 Mathematical Formulation of the ML Task
 The estimation of xG is formulated as a supervised binary classification problem:
@@ -43,7 +43,7 @@ $$f(\mathbf{x}) = \hat{P}(Y = 1 \mid \mathbf{X} = \mathbf{x})$$
 
 ---
 
-# CHAPTER 2 — DATA ARCHITECTURE, INTEGRITY AUDITS & LEAKAGE-FREE PREPROCESSING
+# CHAPTER 2: DATA ARCHITECTURE, INTEGRITY AUDITS & LEAKAGE-FREE PREPROCESSING
 
 ### 2.1 Dataset Source and Schema
 Data was acquired from the curated StatsBomb open dataset on Hugging Face: `ClementeH/statsbomb-open-data-shots`. The raw dataset comprises **88,023** records across 18 columns documenting men's and women's top-flight competitions (FIFA World Cup, La Liga, Premier League, FA Women's Super League, UEFA Champions League, etc.).
@@ -101,7 +101,7 @@ The transformed design matrix produces **28 standardized feature dimensions**.
 
 ---
 
-# CHAPTER 3 — MACHINE LEARNING MODEL DEVELOPMENT & COMPARISON
+# CHAPTER 3: MACHINE LEARNING MODEL DEVELOPMENT & COMPARISON
 
 ### 3.1 Candidate Algorithms
 Four binary classification architectures were selected to evaluate linear baselines, transparent decision rules, bagging ensembles, and boosting:
@@ -123,7 +123,7 @@ Evaluated on the 13,205 validation shots (520 matches unseen during training):
 
 | Model Name | ROC-AUC | PR-AUC | Brier Score (↓) | Log Loss (↓) | Accuracy | Precision | Recall | F1 Score | Train Time |
 |---|---|---|---|---|---|---|---|---|---|
-| **Gradient Boosting** ⭐ | **0.8068** | **0.4286** | **0.0789** | **0.2753** | **90.15%** | 68.81% | **19.13%** | **0.2994** | 9.53s |
+| **Gradient Boosting**  | **0.8068** | **0.4286** | **0.0789** | **0.2753** | **90.15%** | 68.81% | **19.13%** | **0.2994** | 9.53s |
 | **Logistic Regression** | 0.8014 | 0.4164 | 0.0801 | 0.2800 | 90.03% | 71.61% | 15.62% | 0.2565 | **0.26s** |
 | **Random Forest** | 0.7982 | 0.4145 | 0.0811 | 0.2838 | 89.72% | **73.30%** | 10.39% | 0.1820 | 0.54s |
 | **Decision Tree** | 0.7824 | 0.3689 | 0.0814 | 0.2845 | 90.00% | 67.92% | 17.34% | 0.2763 | 0.22s |
@@ -139,7 +139,7 @@ The champion **Gradient Boosting Classifier** was evaluated strictly once on the
 
 ---
 
-# CHAPTER 4 — MODEL EXPLAINABILITY & FOOTBALL DOMAIN INSIGHTS
+# CHAPTER 4: MODEL EXPLAINABILITY & FOOTBALL DOMAIN INSIGHTS
 
 ### 4.1 Permutation Importance (Validation ROC-AUC Loss)
 Permutation feature importance evaluates the drop in validation performance when a feature's values are randomly shuffled, destroying its relationship with the target:
@@ -157,7 +157,7 @@ Permutation feature importance evaluates the drop in validation performance when
 ### 4.2 Logistic Regression Coefficients (Log-Odds Impact)
 - **$\beta_{\text{distance}} = -1.583$:** For every standard deviation increase in distance, the log-odds of scoring decrease drastically ($e^{-1.583} \approx 0.205$).
 - **$\beta_{\text{angle}} = -0.710$:** Wider deviation angles steadily reduce finishing probability.
-- **$\beta_{\text{head}} = -0.897$:** Quantifies the "header discount"—headed shots convert at significantly lower rates than foot strikes from the identical location.
+- **$\beta_{\text{head}} = -0.897$:** Quantifies the "header discount" - headed shots convert at significantly lower rates than foot strikes from the identical location.
 - **$\beta_{\text{penalty}} = +2.84$ in tree / high xG:** Penalties represent an uncontested 12-yard opportunity with historical ~75% conversion.
 
 ### 4.3 Probability Calibration (Reliability Diagram)
@@ -165,7 +165,7 @@ Evaluating probability truthfulness using 10 uniform probability bins demonstrat
 
 ---
 
-# CHAPTER 5 — APPLICATION ARCHITECTURE, IMPLEMENTATION & CONCLUSIONS
+# CHAPTER 5: APPLICATION ARCHITECTURE, IMPLEMENTATION & CONCLUSIONS
 
 ### 5.1 System Architecture
 ShotIQ is engineered with clean modularity, separating data acquisition, mathematical feature engineering, pipeline preprocessing, model training, explainability extraction, and presentation:

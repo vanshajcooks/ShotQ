@@ -1,4 +1,4 @@
-# ShotIQ — Phase 2 Exploratory Data Analysis & Feature Engineering Report
+# ShotIQ: Phase 2 Exploratory Data Analysis & Feature Engineering Report
 
 ## 1. Feature Geometry Validation
 - **StatsBomb Coordinate Standard:** Attacking Goal at `(120, 40)`.
@@ -73,10 +73,10 @@
 ---
 
 ## 4. Visual Assets Generated in `outputs/plots/`
-1. `eda_target_distribution.png` — Proportions of goals vs non-goals
-2. `eda_pitch_shot_map.png` — Attacking half pitch map of shots & goals
-3. `eda_pitch_density_heatmap.png` — 2D kernel density heatmap of shooting zones
-4. `eda_distance_vs_conversion.png` — Empirical distance decay curve
-5. `eda_angle_vs_conversion.png` — Angular centrality vs conversion probability
-6. `eda_body_part_analysis.png` — Conversion rates across shooting body parts
-7. `eda_technique_analysis.png` — Conversion rates across shooting techniques
+1. `eda_target_distribution.png`: Proportions of goals vs non-goals
+2. `eda_pitch_shot_map.png`: Attacking half pitch map of shots & goals
+3. `eda_pitch_density_heatmap.png`: 2D kernel density heatmap of shooting zones
+4. `eda_distance_vs_conversion.png`: Empirical distance decay curve
+5. `eda_angle_vs_conversion.png`: Angular centrality vs conversion probability
+6. `eda_body_part_analysis.png`: Conversion rates across shooting body parts
+7. `eda_technique_analysis.png`: Conversion rates across shooting techniques

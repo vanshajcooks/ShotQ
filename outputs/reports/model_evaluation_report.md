@@ -1,4 +1,4 @@
-# ShotIQ — Phase 3 Machine Learning Model Development & Evaluation Report
+# ShotIQ: Phase 3 Machine Learning Model Development & Evaluation Report
 
 ## 1. Executive Summary
 Four binary classification models were developed and systematically evaluated on zero-leakage, match-group-aware partitions:
@@ -57,11 +57,11 @@ Evaluated once on the 13,097 held-out test shots to confirm true generalization 
 ---
 
 ## 4. Visual Artifacts Generated in `outputs/plots/`
-1. `roc_curves_comparison.png` — Overlaid ROC curves showing True Positive vs False Positive trade-offs.
-2. `pr_curves_comparison.png` — Precision-Recall curves highlighting performance on the imbalanced 11.1% goal class.
-3. `calibration_curves_comparison.png` — Reliability diagrams showing empirical calibration against the ideal diagonal.
-4. `model_comparison_metrics.png` — Multi-metric bar chart comparing ROC-AUC, PR-AUC, and Brier Score.
-5. `confusion_matrix_best_model.png` — Visual confusion matrix for the final selected model.
+1. `roc_curves_comparison.png`: Overlaid ROC curves showing True Positive vs False Positive trade-offs.
+2. `pr_curves_comparison.png`: Precision-Recall curves highlighting performance on the imbalanced 11.1% goal class.
+3. `calibration_curves_comparison.png`: Reliability diagrams showing empirical calibration against the ideal diagonal.
+4. `model_comparison_metrics.png`: Multi-metric bar chart comparing ROC-AUC, PR-AUC, and Brier Score.
+5. `confusion_matrix_best_model.png`: Visual confusion matrix for the final selected model.
 
 ---
 
