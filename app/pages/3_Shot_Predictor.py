@@ -19,6 +19,7 @@ from app.ui_utils import (
     render_page_header,
     load_models,
     BG_SURFACE,
+    BORDER_HEX,
     BORDER_SUBTLE,
     TEXT_PRIMARY,
     TEXT_SECONDARY,
@@ -138,30 +139,30 @@ with col_left:
         if factors_html else ""
     )
 
-    st.markdown(f"""
-    <div style="background-color: {BG_SURFACE}; border: 1px solid {BORDER_SUBTLE}; border-radius: 10px; padding: 22px 24px;">
-        <div style="display: flex; justify-content: space-between; align-items: center;">
-            <span class="mono" style="color: {TEXT_MUTED}; font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em;">
-                Predicted xG
-            </span>
-            <span class="mono" style="color: {TEXT_SECONDARY}; font-size: 0.78rem; background-color: #1B1E24; padding: 3px 9px; border-radius: 4px; border: 1px solid {BORDER_SUBTLE};">
-                {calc_dist:.1f} yd | {calc_ang:.1f}&deg;
-            </span>
-        </div>
-        <div style="display: flex; align-items: baseline; gap: 14px; margin: 10px 0 8px 0;">
-            <span style="font-family: 'Space Grotesk', sans-serif; font-size: 3.25rem; font-weight: 700; color: {tier_color}; line-height: 1; letter-spacing: -0.04em;">
-                {pred_pct:.1f}%
-            </span>
-            <span style="font-size: 1rem; font-weight: 600; color: {TEXT_PRIMARY};">
-                {quality['tier']}
-            </span>
-        </div>
-        <div style="color: {TEXT_SECONDARY}; font-size: 0.86rem; line-height: 1.45;">
-            {quality['summary']}
-        </div>
-        {factors_block}
+    st.html(f"""
+<div class="glass-card" style="padding: 22px 24px;">
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+        <span class="mono" style="color: {TEXT_MUTED}; font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em;">
+            Predicted xG
+        </span>
+        <span class="mono" style="color: {TEXT_SECONDARY}; font-size: 0.78rem; background-color: rgba(255,255,255,0.04); padding: 3px 10px; border-radius: 5px; border: 1px solid {BORDER_SUBTLE};">
+            {calc_dist:.1f} yd | {calc_ang:.1f}&deg;
+        </span>
     </div>
-    """, unsafe_allow_html=True)
+    <div style="display: flex; align-items: baseline; gap: 14px; margin: 12px 0 8px 0;">
+        <span class="xg-hero-val" style="font-size: 3.35rem; font-weight: 700; color: {tier_color}; line-height: 1; letter-spacing: -0.04em;">
+            {pred_pct:.1f}%
+        </span>
+        <span style="font-size: 1.02rem; font-weight: 600; color: {TEXT_PRIMARY};">
+            {quality['tier']}
+        </span>
+    </div>
+    <div style="color: {TEXT_SECONDARY}; font-size: 0.88rem; line-height: 1.5;">
+        {quality['summary']}
+    </div>
+    {factors_block}
+</div>
+""")
 
     st.progress(min(1.0, max(0.0, pred_prob)))
 
@@ -226,18 +227,18 @@ with col_right:
             val_color = ACCENT_LIME if is_champion else TEXT_PRIMARY
             tag = "Champion" if is_champion else "Baseline"
             with cmp_cols[j]:
-                st.markdown(f"""
-                <div style="background-color: {BG_SURFACE}; border: 1px solid {BORDER_SUBTLE}; border-radius: 8px; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-                    <div>
-                        <div class="mono" style="color: {TEXT_SECONDARY}; font-size: 0.72rem; font-weight: 600; text-transform: uppercase;">
-                            {m_name}
-                        </div>
-                        <div style="color: {ACCENT_LIME if is_champion else TEXT_MUTED}; font-size: 0.7rem;">
-                            {tag}
-                        </div>
-                    </div>
-                    <div style="font-family: 'Space Grotesk', sans-serif; font-size: 1.4rem; font-weight: 700; color: {val_color}; white-space: nowrap;">
-                        {p_val:.1f}%
-                    </div>
-                </div>
-                """, unsafe_allow_html=True)
+                st.html(f"""
+<div class="consensus-card">
+    <div class="mono" style="color: {TEXT_SECONDARY}; font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+        {m_name}
+    </div>
+    <div style="display: flex; align-items: baseline; justify-content: space-between; margin-top: 6px;">
+        <span class="xg-hero-val" style="font-size: 1.4rem; font-weight: 700; color: {val_color}; white-space: nowrap;">
+            {p_val:.1f}%
+        </span>
+        <span class="mono" style="color: {ACCENT_LIME if is_champion else TEXT_MUTED}; font-size: 0.66rem;">
+            {tag}
+        </span>
+    </div>
+</div>
+""")

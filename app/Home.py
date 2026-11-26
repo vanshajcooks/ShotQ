@@ -18,7 +18,7 @@ from app.ui_utils import (
     load_dataset,
     render_kpi,
     BG_SURFACE,
-    BORDER_SUBTLE,
+    BORDER_HEX,
     TEXT_PRIMARY,
     TEXT_SECONDARY,
     ACCENT_LIME,
@@ -139,7 +139,7 @@ with col_right:
     style_plotly_fig(outcome_fig, height=320, margin=dict(t=12, b=24, l=12, r=52))
     outcome_fig.update_layout(
         showlegend=False,
-        xaxis=dict(showgrid=True, gridcolor=BORDER_SUBTLE, zeroline=False, title=None),
+        xaxis=dict(showgrid=True, gridcolor=BORDER_HEX, zeroline=False, title=None),
         yaxis=dict(categoryorder="total ascending", title=None, showgrid=False),
     )
     st.plotly_chart(outcome_fig, use_container_width=True)
@@ -192,7 +192,7 @@ comp_fig.update_layout(
         title_font=dict(color=TEXT_SECONDARY, size=11),
         tickfont=dict(color=TEXT_SECONDARY, size=11),
         showgrid=True,
-        gridcolor=BORDER_SUBTLE,
+        gridcolor=BORDER_HEX,
     ),
     yaxis2=dict(
         title="Conversion Rate (%)",

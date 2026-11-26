@@ -19,7 +19,7 @@ from app.ui_utils import (
     style_plotly_fig,
     load_metrics,
     PLOTS_DIR,
-    BORDER_SUBTLE,
+    BORDER_HEX,
     TEXT_SECONDARY,
     ACCENT_LIME,
     ACCENT_CORAL,
@@ -129,7 +129,7 @@ with exp_tab1:
     ))
     style_plotly_fig(fig_perm, height=350, margin=dict(t=20, b=36, l=20, r=52))
     fig_perm.update_layout(
-        xaxis=dict(title="Validation ROC-AUC Drop When Shuffled", showgrid=True, gridcolor=BORDER_SUBTLE),
+        xaxis=dict(title="Validation ROC-AUC Drop When Shuffled", showgrid=True, gridcolor=BORDER_HEX),
         yaxis=dict(title=None, showgrid=False),
     )
     st.plotly_chart(fig_perm, use_container_width=True)
@@ -148,7 +148,7 @@ with exp_tab2:
     ))
     style_plotly_fig(fig_tree, height=360, margin=dict(t=20, b=36, l=20, r=52))
     fig_tree.update_layout(
-        xaxis=dict(title="Impurity Reduction (% MDI)", showgrid=True, gridcolor=BORDER_SUBTLE),
+        xaxis=dict(title="Impurity Reduction (% MDI)", showgrid=True, gridcolor=BORDER_HEX),
         yaxis=dict(title=None, showgrid=False),
     )
     st.plotly_chart(fig_tree, use_container_width=True)
@@ -168,7 +168,7 @@ with exp_tab3:
     ))
     style_plotly_fig(fig_lr, height=380, margin=dict(t=20, b=36, l=20, r=52))
     fig_lr.update_layout(
-        xaxis=dict(title="Log-Odds Coefficient", showgrid=True, gridcolor=BORDER_SUBTLE, zeroline=True, zerolinecolor="#3A3F4B"),
+        xaxis=dict(title="Log-Odds Coefficient", showgrid=True, gridcolor=BORDER_HEX, zeroline=True, zerolinecolor="#3A3F4B"),
         yaxis=dict(title=None, showgrid=False),
     )
     st.plotly_chart(fig_lr, use_container_width=True)

@@ -23,7 +23,7 @@ from app.ui_utils import (
     style_plotly_fig,
     load_dataset,
     BG_SURFACE,
-    BORDER_SUBTLE,
+    BORDER_HEX,
     TEXT_PRIMARY,
     TEXT_SECONDARY,
     ACCENT_LIME,
@@ -189,7 +189,7 @@ with col_g1:
     fig_dist.update_layout(
         legend=dict(orientation="h", y=1.08, x=0.5, xanchor="center", bgcolor="rgba(0,0,0,0)", font=dict(color=TEXT_SECONDARY, size=11)),
         xaxis=dict(title="Distance (Yards)", showgrid=False, title_font=dict(size=11, color=TEXT_SECONDARY)),
-        yaxis=dict(title="Shots", showgrid=True, gridcolor=BORDER_SUBTLE, title_font=dict(size=11, color=TEXT_SECONDARY)),
+        yaxis=dict(title="Shots", showgrid=True, gridcolor=BORDER_HEX, title_font=dict(size=11, color=TEXT_SECONDARY)),
         yaxis2=dict(title="Conversion (%)", overlaying="y", side="right", showgrid=False, title_font=dict(size=11, color=ACCENT_LIME)),
     )
     st.plotly_chart(fig_dist, use_container_width=True)
@@ -227,7 +227,7 @@ with col_g2:
     fig_ang.update_layout(
         legend=dict(orientation="h", y=1.08, x=0.5, xanchor="center", bgcolor="rgba(0,0,0,0)", font=dict(color=TEXT_SECONDARY, size=11)),
         xaxis=dict(title="Angle Deviation (Degrees)", showgrid=False, title_font=dict(size=11, color=TEXT_SECONDARY)),
-        yaxis=dict(title="Shots", showgrid=True, gridcolor=BORDER_SUBTLE, title_font=dict(size=11, color=TEXT_SECONDARY)),
+        yaxis=dict(title="Shots", showgrid=True, gridcolor=BORDER_HEX, title_font=dict(size=11, color=TEXT_SECONDARY)),
         yaxis2=dict(title="Conversion (%)", overlaying="y", side="right", showgrid=False, title_font=dict(size=11, color=ACCENT_CORAL)),
     )
     st.plotly_chart(fig_ang, use_container_width=True)
@@ -256,7 +256,7 @@ with col_b1:
     style_plotly_fig(fig_bp, height=300, margin=dict(t=24, b=36, l=36, r=20))
     fig_bp.update_layout(
         showlegend=False,
-        yaxis=dict(title="Conversion (%)", showgrid=True, gridcolor=BORDER_SUBTLE, range=[0, bp_data["conversion"].max() * 1.25]),
+        yaxis=dict(title="Conversion (%)", showgrid=True, gridcolor=BORDER_HEX, range=[0, bp_data["conversion"].max() * 1.25]),
         xaxis=dict(title=None, showgrid=False),
     )
     st.plotly_chart(fig_bp, use_container_width=True)
@@ -281,7 +281,7 @@ with col_b2:
     style_plotly_fig(fig_tech, height=300, margin=dict(t=24, b=36, l=20, r=48))
     fig_tech.update_layout(
         showlegend=False,
-        xaxis=dict(title="Conversion (%)", showgrid=True, gridcolor=BORDER_SUBTLE, range=[0, tech_data["conversion"].max() * 1.22]),
+        xaxis=dict(title="Conversion (%)", showgrid=True, gridcolor=BORDER_HEX, range=[0, tech_data["conversion"].max() * 1.22]),
         yaxis=dict(title=None, showgrid=False),
     )
     st.plotly_chart(fig_tech, use_container_width=True)
