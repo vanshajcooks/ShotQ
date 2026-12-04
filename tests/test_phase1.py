@@ -1,9 +1,4 @@
-"""
-tests/test_phase1.py - Automated Unit & Integrity Tests for Phase 1
 
-To run:
-    python tests/test_phase1.py
-"""
 
 import sys
 from pathlib import Path

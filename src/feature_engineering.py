@@ -1,11 +1,4 @@
-"""
-src/feature_engineering.py - Football Shot Geometry and Feature Engineering
 
-StatsBomb Coordinate System:
-- Pitch Dimensions: 120 (length) x 80 (width)
-- Attacking Goal Center: (120, 40)
-- Goalposts: (120, 36) and (120, 44) -> Goal width = 8 yards
-"""
 
 import numpy as np
 import pandas as pd
@@ -20,10 +13,7 @@ POST_BOTTOM_Y = 36.0
 
 def calculate_distance_to_goal(x: Union[float, np.ndarray, pd.Series], 
                                 y: Union[float, np.ndarray, pd.Series]) -> Union[float, np.ndarray, pd.Series]:
-    """
-    Calculate Euclidean distance from shot location (x, y) to goal center (120, 40).
-    Distance = sqrt((120 - x)^2 + (40 - y)^2)
-    """
+    
     dx = GOAL_CENTER_X - x
     dy = GOAL_CENTER_Y - y
     return np.sqrt(dx**2 + dy**2)
@@ -31,12 +21,7 @@ def calculate_distance_to_goal(x: Union[float, np.ndarray, pd.Series],
 
 def calculate_angle_to_goal(x: Union[float, np.ndarray, pd.Series], 
                             y: Union[float, np.ndarray, pd.Series]) -> Union[float, np.ndarray, pd.Series]:
-    """
-    Calculate shot deviation angle in degrees from the central axis to the goal center.
-    This corresponds to arctan(|40 - y| / |120 - x|) * 180 / pi.
-    - 0 degrees: Directly centered in front of the goal.
-    - Higher degrees: Tighter/sharper shooting angle from wide positions.
-    """
+    
     dx = np.maximum(np.abs(GOAL_CENTER_X - x), 1e-6)  # Handles shots on or slightly beyond goal line
     dy = np.abs(GOAL_CENTER_Y - y)
     angle_rad = np.arctan2(dy, dx)
@@ -45,11 +30,7 @@ def calculate_angle_to_goal(x: Union[float, np.ndarray, pd.Series],
 
 def calculate_subtended_goal_angle(x: Union[float, np.ndarray, pd.Series], 
                                    y: Union[float, np.ndarray, pd.Series]) -> Union[float, np.ndarray, pd.Series]:
-    """
-    Calculate the visible goal mouth angle subtended by the two goalposts (120, 36) and (120, 44).
-    Uses the dot product between vectors to the two posts:
-    cos(theta) = (v1 . v2) / (|v1| * |v2|)
-    """
+    
     v1_x = GOAL_CENTER_X - x
     v1_y = POST_BOTTOM_Y - y
     v2_x = GOAL_CENTER_X - x
@@ -65,10 +46,7 @@ def calculate_subtended_goal_angle(x: Union[float, np.ndarray, pd.Series],
 
 
 def validate_dataset_geometry(df: pd.DataFrame) -> dict:
-    """
-    Verify consistency between existing dataset columns (distance_to_goal, angle_to_goal)
-    and the recalculated geometric formulas from coordinates (x, y).
-    """
+    
     recalc_dist = calculate_distance_to_goal(df["x"], df["y"])
     recalc_angle = calculate_angle_to_goal(df["x"], df["y"])
     
@@ -85,10 +63,7 @@ def validate_dataset_geometry(df: pd.DataFrame) -> dict:
 
 
 def add_engineered_features(df: pd.DataFrame) -> pd.DataFrame:
-    """
-    Appends derived geometric features while preserving original columns.
-    Ensures that under_pressure is cleanly typed as integer (0/1).
-    """
+    
     df_out = df.copy()
     
     # Recalculate or ensure distance and angle

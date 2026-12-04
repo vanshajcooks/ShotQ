@@ -1,13 +1,4 @@
-"""
-tests/test_phase6.py - Automated End-to-End Stress & Edge-Case Testing for Phase 6
 
-Tests:
-1. Missing / NaN inputs handling by the fitted pipeline.
-2. Completely unseen / alien categorical values resilience.
-3. Extreme out-of-bounds coordinate handling (x < 0, x > 120, y < 0, y > 80).
-4. Prediction probability bounds [0, 1] across extreme corner cases.
-5. Exact consistency between training pipeline predict_proba and dashboard predict.py helper.
-"""
 
 import sys
 from pathlib import Path

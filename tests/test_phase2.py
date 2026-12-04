@@ -1,9 +1,4 @@
-"""
-tests/test_phase2.py - Automated Unit & Integration Tests for Phase 2 (Preprocessing & EDA)
 
-To run:
-    python tests/test_phase2.py
-"""
 
 import sys
 from pathlib import Path

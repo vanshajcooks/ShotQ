@@ -1,13 +1,3 @@
-"""
-src/eda.py - Exploratory Data Analysis & Football Pitch Visualizations
-
-Generates publication-quality charts matching the ShotIQ dark sports-analytics theme:
-- Deep charcoal background: #0E1117 / #161B22
-- Primary pitch green accent: #00FF87 / #10B981
-- Secondary accents: #3B82F6 (blue), #EF4444 (coral red), #F59E0B (amber)
-- White primary text: #FFFFFF, Muted text: #9CA3AF
-"""
-
 import sys
 from pathlib import Path
 import matplotlib
@@ -29,7 +19,6 @@ PLOTS_DIR.mkdir(parents=True, exist_ok=True)
 
 
 def set_sports_analytics_style():
-    """Configure matplotlib/seaborn theme for dark sports analytics aesthetic."""
     plt.style.use("dark_background")
     plt.rcParams.update({
         "figure.facecolor": "#0E1117",
@@ -46,7 +35,6 @@ def set_sports_analytics_style():
 
 
 def plot_target_distribution(df: pd.DataFrame, output_path: Path = PLOTS_DIR / "eda_target_distribution.png"):
-    """Plot target variable distribution showing severe class imbalance."""
     set_sports_analytics_style()
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14, 6))
     
@@ -90,9 +78,6 @@ def plot_target_distribution(df: pd.DataFrame, output_path: Path = PLOTS_DIR / "
 
 
 def plot_pitch_shot_map(df: pd.DataFrame, output_path: Path = PLOTS_DIR / "eda_pitch_shot_map.png", sample_n: int = 4000):
-    """
-    Render half-pitch shot map using mplsoccer showing spatial distribution of goals vs non-goals.
-    """
     set_sports_analytics_style()
     sample_df = df.sample(n=min(sample_n, len(df)), random_state=42)
     goals = sample_df[sample_df["is_goal"] == 1]

@@ -2,277 +2,277 @@
   "logistic_regression_coefficients": [
     {
       "feature": "shot_type_name_Corner",
-      "coefficient": 3.0351305288874357,
-      "odds_ratio": 20.80369320518755,
-      "abs_coefficient": 3.0351305288874357
+      "coefficient": 3.0351305288706056,
+      "odds_ratio": 20.80369320483742,
+      "abs_coefficient": 3.0351305288706056
     },
     {
       "feature": "shot_type_name_Open Play",
-      "coefficient": -2.21132284937557,
-      "odds_ratio": 0.10955562702306654,
-      "abs_coefficient": 2.21132284937557
+      "coefficient": -2.211322849369716,
+      "odds_ratio": 0.10955562702370787,
+      "abs_coefficient": 2.211322849369716
     },
     {
       "feature": "distance_to_goal",
-      "coefficient": -1.58284092371576,
-      "odds_ratio": 0.20539076907378298,
-      "abs_coefficient": 1.58284092371576
+      "coefficient": -1.582840923714774,
+      "odds_ratio": 0.20539076907398546,
+      "abs_coefficient": 1.582840923714774
     },
     {
       "feature": "shot_technique_name_Lob",
-      "coefficient": 1.3357453239124721,
-      "odds_ratio": 3.8028292299912723,
-      "abs_coefficient": 1.3357453239124721
+      "coefficient": 1.3357453239076194,
+      "odds_ratio": 3.802829229972818,
+      "abs_coefficient": 1.3357453239076194
     },
     {
       "feature": "shot_technique_name_Backheel",
-      "coefficient": -1.159427109327762,
-      "odds_ratio": 0.3136658256449995,
-      "abs_coefficient": 1.159427109327762
+      "coefficient": -1.159427109321006,
+      "odds_ratio": 0.3136658256471186,
+      "abs_coefficient": 1.159427109321006
     },
     {
       "feature": "shot_type_name_Free Kick",
-      "coefficient": -1.023042201444353,
-      "odds_ratio": 0.3594996046856348,
-      "abs_coefficient": 1.023042201444353
+      "coefficient": -1.0230422014394198,
+      "odds_ratio": 0.35949960468740827,
+      "abs_coefficient": 1.0230422014394198
     },
     {
       "feature": "shot_body_part_name_Head",
-      "coefficient": -0.8974058911508337,
-      "odds_ratio": 0.4076257148614838,
-      "abs_coefficient": 0.8974058911508337
+      "coefficient": -0.897405891150358,
+      "odds_ratio": 0.4076257148616777,
+      "abs_coefficient": 0.897405891150358
     },
     {
       "feature": "shot_technique_name_Diving Header",
-      "coefficient": 0.8756360391427416,
-      "odds_ratio": 2.4004015578829594,
-      "abs_coefficient": 0.8756360391427416
+      "coefficient": 0.8756360391405366,
+      "odds_ratio": 2.4004015578776663,
+      "abs_coefficient": 0.8756360391405366
     },
     {
       "feature": "shot_technique_name_Overhead Kick",
-      "coefficient": -0.7635870027962262,
-      "odds_ratio": 0.46599191127028555,
-      "abs_coefficient": 0.7635870027962262
+      "coefficient": -0.7635870027900555,
+      "odds_ratio": 0.46599191127316103,
+      "abs_coefficient": 0.7635870027900555
     },
     {
       "feature": "shot_body_part_name_Right Foot",
-      "coefficient": 0.41493097887730596,
-      "odds_ratio": 1.5142662207304347,
-      "abs_coefficient": 0.41493097887730596
+      "coefficient": 0.4149309788748179,
+      "odds_ratio": 1.514266220726667,
+      "abs_coefficient": 0.4149309788748179
     },
     {
       "feature": "shot_technique_name_Volley",
-      "coefficient": -0.41108820532167084,
-      "odds_ratio": 0.6629284552041645,
-      "abs_coefficient": 0.41108820532167084
+      "coefficient": -0.4110882053243045,
+      "odds_ratio": 0.6629284552024186,
+      "abs_coefficient": 0.4110882053243045
     },
     {
       "feature": "play_pattern_name_From Counter",
-      "coefficient": 0.38575394240114497,
-      "odds_ratio": 1.4707227437822044,
-      "abs_coefficient": 0.38575394240114497
+      "coefficient": 0.38575394240077937,
+      "odds_ratio": 1.4707227437816666,
+      "abs_coefficient": 0.38575394240077937
     },
     {
       "feature": "play_pattern_name_From Corner",
-      "coefficient": -0.3856917975388044,
-      "odds_ratio": 0.6799800649179797,
-      "abs_coefficient": 0.3856917975388044
+      "coefficient": -0.3856917975407864,
+      "odds_ratio": 0.679980064916632,
+      "abs_coefficient": 0.3856917975407864
     },
     {
       "feature": "shot_body_part_name_Left Foot",
-      "coefficient": 0.3792937286313929,
-      "odds_ratio": 1.4612521843179542,
-      "abs_coefficient": 0.3792937286313929
+      "coefficient": 0.3792937286292338,
+      "odds_ratio": 1.4612521843147992,
+      "abs_coefficient": 0.3792937286292338
     },
     {
       "feature": "play_pattern_name_Other",
-      "coefficient": -0.37543949372694946,
-      "odds_ratio": 0.6869872858312106,
-      "abs_coefficient": 0.37543949372694946
+      "coefficient": -0.375439493722834,
+      "odds_ratio": 0.6869872858340379,
+      "abs_coefficient": 0.375439493722834
     },
     {
       "feature": "shot_technique_name_Half Volley",
-      "coefficient": -0.329168724489726,
-      "odds_ratio": 0.7195216055890957,
-      "abs_coefficient": 0.329168724489726
+      "coefficient": -0.32916872449068757,
+      "odds_ratio": 0.7195216055884038,
+      "abs_coefficient": 0.32916872449068757
     },
     {
       "feature": "under_pressure",
-      "coefficient": -0.24595812002721362,
-      "odds_ratio": 0.7819549724927071,
-      "abs_coefficient": 0.24595812002721362
+      "coefficient": -0.2459581200269611,
+      "odds_ratio": 0.7819549724929045,
+      "abs_coefficient": 0.2459581200269611
     },
     {
       "feature": "angle_to_goal",
-      "coefficient": -0.20022007547994444,
-      "odds_ratio": 0.8185505903399806,
-      "abs_coefficient": 0.20022007547994444
+      "coefficient": -0.20022007547999066,
+      "odds_ratio": 0.8185505903399428,
+      "abs_coefficient": 0.20022007547999066
     },
     {
       "feature": "shot_body_part_name_Other",
-      "coefficient": -0.18406550302834213,
-      "odds_ratio": 0.8318813112968672,
-      "abs_coefficient": 0.18406550302834213
+      "coefficient": -0.18406550302624314,
+      "odds_ratio": 0.8318813112986133,
+      "abs_coefficient": 0.18406550302624314
     },
     {
       "feature": "shot_technique_name_Normal",
-      "coefficient": 0.16464299220969678,
-      "odds_ratio": 1.1789721413307541,
-      "abs_coefficient": 0.16464299220969678
+      "coefficient": 0.16464299220534975,
+      "odds_ratio": 1.178972141325629,
+      "abs_coefficient": 0.16464299220534975
     },
     {
       "feature": "play_pattern_name_From Keeper",
-      "coefficient": 0.12895808754286917,
-      "odds_ratio": 1.1376424417764244,
-      "abs_coefficient": 0.12895808754286917
+      "coefficient": 0.12895808754200264,
+      "odds_ratio": 1.1376424417754385,
+      "abs_coefficient": 0.12895808754200264
     },
     {
       "feature": "shot_type_name_Penalty",
-      "coefficient": -0.08783712649944365,
-      "odds_ratio": 0.9159100420501999,
-      "abs_coefficient": 0.08783712649944365
+      "coefficient": -0.08783712649548434,
+      "odds_ratio": 0.9159100420538262,
+      "abs_coefficient": 0.08783712649548434
     },
     {
       "feature": "play_pattern_name_From Kick Off",
-      "coefficient": -0.07323478162795764,
-      "odds_ratio": 0.9293826024484838,
-      "abs_coefficient": 0.07323478162795764
+      "coefficient": -0.07323478162670854,
+      "odds_ratio": 0.9293826024496448,
+      "abs_coefficient": 0.07323478162670854
     },
     {
       "feature": "play_pattern_name_Regular Play",
-      "coefficient": 0.0692546631402225,
-      "odds_ratio": 1.0717090992039604,
-      "abs_coefficient": 0.0692546631402225
+      "coefficient": 0.06925466313809601,
+      "odds_ratio": 1.0717090992016816,
+      "abs_coefficient": 0.06925466313809601
     },
     {
       "feature": "play_pattern_name_From Goal Kick",
-      "coefficient": 0.06177564436901097,
-      "odds_ratio": 1.0637236655603424,
-      "abs_coefficient": 0.06177564436901097
+      "coefficient": 0.06177564437042236,
+      "odds_ratio": 1.0637236655618438,
+      "abs_coefficient": 0.06177564437042236
     },
     {
       "feature": "play_pattern_name_From Throw In",
-      "coefficient": -0.05516690607565859,
-      "odds_ratio": 0.9463271870144567,
-      "abs_coefficient": 0.05516690607565859
+      "coefficient": -0.055166906077815395,
+      "odds_ratio": 0.9463271870124157,
+      "abs_coefficient": 0.055166906077815395
     },
     {
       "feature": "play_pattern_name_From Free Kick",
-      "coefficient": -0.043456045154340574,
-      "odds_ratio": 0.9574746388160184,
-      "abs_coefficient": 0.043456045154340574
+      "coefficient": -0.04345604515568973,
+      "odds_ratio": 0.9574746388147265,
+      "abs_coefficient": 0.04345604515568973
     },
     {
       "feature": "shot_type_name_Kick Off",
-      "coefficient": -0.00017503823854077432,
-      "odds_ratio": 0.9998249770797579,
-      "abs_coefficient": 0.00017503823854077432
+      "coefficient": -0.0001750382385399435,
+      "odds_ratio": 0.9998249770797587,
+      "abs_coefficient": 0.0001750382385399435
     }
   ],
   "tree_feature_importances": [
     {
       "feature": "distance_to_goal",
-      "importance": 0.5371440725506959
+      "importance": 0.5371440725506549
     },
     {
       "feature": "shot_type_name_Penalty",
-      "importance": 0.1130414721932932
-    },
-    {
-      "feature": "shot_type_name_Open Play",
-      "importance": 0.09943254649048255
+      "importance": 0.13052541214318267
     },
     {
       "feature": "shot_body_part_name_Head",
-      "importance": 0.08815351247265885
+      "importance": 0.08815351247259354
+    },
+    {
+      "feature": "shot_type_name_Open Play",
+      "importance": 0.08203984958430115
     },
     {
       "feature": "angle_to_goal",
-      "importance": 0.05000744950235793
+      "importance": 0.05000744950225897
     },
     {
       "feature": "play_pattern_name_From Corner",
-      "importance": 0.031126650769518524
+      "importance": 0.031126650769567603
     },
     {
       "feature": "shot_technique_name_Normal",
-      "importance": 0.02089256309340198
+      "importance": 0.02089256309342799
     },
     {
       "feature": "shot_technique_name_Lob",
-      "importance": 0.017062099144541876
+      "importance": 0.017062099144559497
     },
     {
       "feature": "under_pressure",
-      "importance": 0.016269607411985007
+      "importance": 0.016269607412021818
     },
     {
       "feature": "play_pattern_name_Other",
-      "importance": 0.006960800801218267
+      "importance": 0.006960800801214538
     },
     {
       "feature": "play_pattern_name_From Counter",
-      "importance": 0.005403332316852275
+      "importance": 0.005403332316854177
     },
     {
       "feature": "play_pattern_name_Regular Play",
-      "importance": 0.002765381258405308
+      "importance": 0.002765381258402916
     },
     {
       "feature": "shot_body_part_name_Other",
-      "importance": 0.0027131481202541255
+      "importance": 0.002713148120294385
     },
     {
       "feature": "shot_technique_name_Backheel",
-      "importance": 0.002473083865613898
+      "importance": 0.002473083865625569
     },
     {
       "feature": "shot_technique_name_Diving Header",
-      "importance": 0.0011325642303825826
+      "importance": 0.0011325642303838175
     },
     {
       "feature": "shot_body_part_name_Right Foot",
-      "importance": 0.001008707323775736
+      "importance": 0.0011091343653426902
     },
     {
       "feature": "shot_technique_name_Overhead Kick",
-      "importance": 0.000997341244633615
+      "importance": 0.0009973412446301622
     },
     {
       "feature": "play_pattern_name_From Free Kick",
-      "importance": 0.0007883704817594142
-    },
-    {
-      "feature": "shot_body_part_name_Left Foot",
-      "importance": 0.0005738963060890624
+      "importance": 0.0007883704817716806
     },
     {
       "feature": "play_pattern_name_From Goal Kick",
-      "importance": 0.0004895647426486646
+      "importance": 0.0004895647426487263
     },
     {
-      "feature": "shot_type_name_Free Kick",
-      "importance": 0.0004271786762767277
+      "feature": "shot_body_part_name_Left Foot",
+      "importance": 0.00047346926451447897
     },
     {
       "feature": "shot_technique_name_Volley",
-      "importance": 0.0003626709132054163
+      "importance": 0.0003626709132145721
+    },
+    {
+      "feature": "shot_type_name_Free Kick",
+      "importance": 0.00033593563257560815
     },
     {
       "feature": "play_pattern_name_From Kick Off",
-      "importance": 0.00023151191209493655
+      "importance": 0.00023151191209494788
     },
     {
       "feature": "play_pattern_name_From Keeper",
-      "importance": 0.00022561636674529062
+      "importance": 0.0002256163667537064
     },
     {
       "feature": "shot_technique_name_Half Volley",
-      "importance": 0.00018008261032121162
+      "importance": 0.00018008261032210517
     },
     {
       "feature": "play_pattern_name_From Throw In",
-      "importance": 0.00013677520078758548
+      "importance": 0.00013677520078759153
     },
     {
       "feature": "shot_type_name_Corner",
@@ -286,13 +286,13 @@
   "permutation_importance": [
     {
       "feature": "distance_to_goal",
-      "importance_mean": 0.2787384625223184,
-      "importance_std": 0.004932362000870819
+      "importance_mean": 0.27836726741274254,
+      "importance_std": 0.0049545201738169535
     },
     {
       "feature": "shot_body_part_name",
-      "importance_mean": 0.030574520826608408,
-      "importance_std": 0.0025461548442039265
+      "importance_mean": 0.030579322984721657,
+      "importance_std": 0.0025453339851939124
     },
     {
       "feature": "shot_technique_name",
@@ -301,8 +301,8 @@
     },
     {
       "feature": "shot_type_name",
-      "importance_mean": 0.012771386352594649,
-      "importance_std": 0.00101479828494611
+      "importance_mean": 0.012358646719048539,
+      "importance_std": 0.0009608129560760003
     },
     {
       "feature": "angle_to_goal",

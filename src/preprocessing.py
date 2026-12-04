@@ -1,15 +1,3 @@
-"""
-src/preprocessing.py - Scikit-learn Pipeline Transformers and Dataset Preprocessing
-
-Specifications:
-- Numerical features: distance_to_goal, angle_to_goal -> SimpleImputer(median) + StandardScaler
-- Categorical features: shot_body_part_name, shot_technique_name, shot_type_name, play_pattern_name
-  -> SimpleImputer(fill_value="Unknown") + OneHotEncoder(handle_unknown="ignore", sparse_output=False)
-- Boolean features: under_pressure -> converted to 0/1 integer
-- Excluded features: shot_outcome_name, xg_statsbomb, player, team, x, y, match_id, match_date, competition_name, season_name
-- Target: is_goal
-"""
-
 from typing import List, Tuple, Dict
 import pandas as pd
 import numpy as np
@@ -30,33 +18,22 @@ BOOLEAN_FEATURES: List[str] = ["under_pressure"]
 FEATURE_COLS: List[str] = NUMERICAL_FEATURES + CATEGORICAL_FEATURES + BOOLEAN_FEATURES
 TARGET_COL: str = "is_goal"
 
-
 def cast_boolean_to_int(df: pd.DataFrame) -> pd.DataFrame:
-    """Helper to convert boolean columns or object booleans to numeric integers (0 or 1)."""
     return df.astype(int)
 
-
 def build_preprocessor() -> ColumnTransformer:
-    """
-    Constructs the Scikit-learn ColumnTransformer for ShotIQ.
-    Applies standard scaling to numericals and one-hot encoding with handle_unknown='ignore'
-    to categoricals.
-    """
     num_pipeline = Pipeline(steps=[
         ("imputer", SimpleImputer(strategy="median")),
         ("scaler", StandardScaler()),
     ])
-    
     cat_pipeline = Pipeline(steps=[
         ("imputer", SimpleImputer(strategy="constant", fill_value="Unknown")),
         ("encoder", OneHotEncoder(handle_unknown="ignore", sparse_output=False)),
     ])
-    
     bool_pipeline = Pipeline(steps=[
         ("imputer", SimpleImputer(strategy="most_frequent")),
         ("caster", FunctionTransformer(cast_boolean_to_int, feature_names_out="one-to-one")),
     ])
-    
     preprocessor = ColumnTransformer(
         transformers=[
             ("num", num_pipeline, NUMERICAL_FEATURES),
@@ -70,10 +47,6 @@ def build_preprocessor() -> ColumnTransformer:
 
 
 def extract_features_and_target(df: pd.DataFrame) -> Tuple[pd.DataFrame, pd.Series]:
-    """
-    Extracts the feature matrix X and target vector y from a dataset DataFrame.
-    """
-    # Ensure boolean is represented consistently
     df_clean = df.copy()
     if "under_pressure" in df_clean.columns:
         df_clean["under_pressure"] = df_clean["under_pressure"].astype(int)
@@ -84,9 +57,6 @@ def extract_features_and_target(df: pd.DataFrame) -> Tuple[pd.DataFrame, pd.Seri
 
 
 def get_feature_names(preprocessor: ColumnTransformer) -> List[str]:
-    """
-    Extracts post-transformation feature names from a fitted ColumnTransformer.
-    """
     try:
         return list(preprocessor.get_feature_names_out())
     except Exception:

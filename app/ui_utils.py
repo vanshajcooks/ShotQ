@@ -1,6 +1,4 @@
-"""
-app/ui_utils.py - ShotIQ Shared UI Components, Styling, and Data Loaders
-"""
+
 
 import sys
 import json

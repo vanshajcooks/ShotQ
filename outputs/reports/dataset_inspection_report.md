@@ -1,4 +1,4 @@
-# ShotIQ: Dataset Inspection and Audit Report
+# ShotIQ — Dataset Inspection and Audit Report
 
 ## 1. Executive Summary
 - **Dataset Source:** Hugging Face `ClementeH/statsbomb-open-data-shots`

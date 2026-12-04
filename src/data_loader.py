@@ -1,15 +1,3 @@
-"""
-src/data_loader.py - ShotIQ Data Acquisition, Audit, and Partitioning Module
-
-Responsibilities:
-1. Download/load raw StatsBomb shot data from Hugging Face: ClementeH/statsbomb-open-data-shots.
-2. Preserve original downloaded partitions in data/raw/.
-3. Audit schemas, shapes, missing values, duplicates, and match-level leakage.
-4. Create reproducible group-aware train/val/test splits (70/15/15) based on match_id.
-5. Save cleaned and partitioned datasets in data/processed/.
-6. Generate a comprehensive dataset inspection report in outputs/reports/.
-"""
-
 import os
 from pathlib import Path
 from typing import Dict, Tuple, Any
@@ -25,17 +13,12 @@ REPORTS_DIR = PROJECT_ROOT / "outputs" / "reports"
 
 
 def ensure_directories():
-    """Ensure all required data and report directories exist."""
     DATA_RAW_DIR.mkdir(parents=True, exist_ok=True)
     DATA_PROCESSED_DIR.mkdir(parents=True, exist_ok=True)
     REPORTS_DIR.mkdir(parents=True, exist_ok=True)
 
 
 def load_raw_dataset_from_hf(verification_mode: str = "no_checks") -> Tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
-    """
-    Load raw StatsBomb shot dataset from Hugging Face.
-    Uses verification_mode='no_checks' to handle the 8-row metadata discrepancy in the HF repo.
-    """
     print("[INFO] Loading dataset from Hugging Face: ClementeH/statsbomb-open-data-shots...")
     ds = load_dataset("ClementeH/statsbomb-open-data-shots", verification_mode=verification_mode)
     train_df = ds["train"].to_pandas()
@@ -46,7 +29,6 @@ def load_raw_dataset_from_hf(verification_mode: str = "no_checks") -> Tuple[pd.D
 
 
 def save_raw_partitions(train_df: pd.DataFrame, val_df: pd.DataFrame, test_df: pd.DataFrame):
-    """Preserve the original downloaded raw partitions to data/raw/."""
     ensure_directories()
     print("[INFO] Preserving original raw partitions to data/raw/...")
     train_df.to_parquet(DATA_RAW_DIR / "raw_train.parquet", index=False)
@@ -60,9 +42,7 @@ def save_raw_partitions(train_df: pd.DataFrame, val_df: pd.DataFrame, test_df: p
 
 
 def audit_dataset(train_df: pd.DataFrame, val_df: pd.DataFrame, test_df: pd.DataFrame) -> Dict[str, Any]:
-    """
-    Audit schema, missing values, duplicates, target distribution, and match overlap.
-    """
+    
     full_df = pd.concat([train_df, val_df, test_df], ignore_index=True)
     
     train_matches = set(train_df["match_id"].unique())
@@ -117,10 +97,7 @@ def create_group_aware_splits(
     test_ratio: float = 0.15,
     random_state: int = 42,
 ) -> Tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame, Dict[str, Any]]:
-    """
-    Removes duplicates and creates match-group-aware splits (train/val/test)
-    ensuring that no match appears in more than one partition.
-    """
+    
     ensure_directories()
     # 1. Deduplicate records
     cleaned_df = full_df.drop_duplicates().reset_index(drop=True)
@@ -188,7 +165,6 @@ def generate_inspection_report(
     split_summary: Dict[str, Any],
     output_path: Path = REPORTS_DIR / "dataset_inspection_report.md"
 ) -> Path:
-    """Generate a clean markdown report of the dataset inspection and group splitting."""
     ensure_directories()
     
     report_content = f"""# ShotIQ — Dataset Inspection and Audit Report

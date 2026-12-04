@@ -1,9 +1,4 @@
-"""
-src/predict.py - Inference Engine for ShotIQ
 
-Provides helper functions to calculate shot geometry, construct input DataFrames,
-and execute probability predictions using the saved model pipeline.
-"""
 
 from typing import Dict, Any, Tuple
 import pandas as pd
@@ -27,10 +22,7 @@ def format_shot_input(
     play_pattern_name: str = "Regular Play",
     under_pressure: int = 0
 ) -> Tuple[pd.DataFrame, float, float]:
-    """
-    Constructs a single-row feature DataFrame with calculated distance and angle.
-    Returns (input_df, distance_to_goal, angle_to_goal).
-    """
+    
     distance = float(calculate_distance_to_goal(x, y))
     angle = float(calculate_angle_to_goal(x, y))
     
@@ -48,9 +40,7 @@ def format_shot_input(
 
 
 def predict_shot_probability(model_pipeline, input_df: pd.DataFrame) -> float:
-    """
-    Executes inference and returns the predicted goal probability (xG) between 0.0 and 1.0.
-    """
+    
     probs = model_pipeline.predict_proba(input_df)
     goal_prob = float(probs[0, 1])
     return goal_prob

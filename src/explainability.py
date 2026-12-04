@@ -1,13 +1,4 @@
-"""
-src/explainability.py - Model Explainability, Coefficients, and Feature Importance for ShotIQ
 
-Provides:
-1. Logistic Regression Coefficients (Log-Odds Impact in football terms).
-2. Tree-based Feature Importance (MDI for Gradient Boosting & Random Forest).
-3. Permutation Feature Importance on unseen validation data (Fair, model-agnostic feature impact).
-4. Detailed Calibration Analysis & Reliability Diagrams.
-5. Exportable data file models/explainability_data.json for Streamlit dashboard.
-"""
 
 import sys
 import json

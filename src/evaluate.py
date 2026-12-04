@@ -1,19 +1,3 @@
-"""
-src/evaluate.py - Evaluation Metrics, Curves, and Comparison Visualizations for ShotIQ
-
-Computes:
-- ROC-AUC, PR-AUC (Average Precision)
-- Brier Score, Log Loss
-- Precision, Recall, F1-Score, Accuracy
-- Confusion Matrix
-
-Generates dark sports-analytics visualizations:
-- ROC Curves Comparison
-- Precision-Recall Curves Comparison
-- Probability Calibration Curves (Reliability Diagram)
-- Model Comparison Bar Chart
-- Confusion Matrix Heatmap
-"""
 
 import sys
 from pathlib import Path
@@ -46,7 +30,6 @@ MODELS_DIR = PROJECT_ROOT / "models"
 
 
 def set_dark_theme():
-    """Consistent dark sports analytics theme."""
     plt.style.use("dark_background")
     plt.rcParams.update({
         "figure.facecolor": "#0E1117",
@@ -62,9 +45,7 @@ def set_dark_theme():
 
 
 def compute_comprehensive_metrics(y_true: np.ndarray, y_prob: np.ndarray, threshold: float = 0.5) -> Dict[str, Any]:
-    """
-    Computes all classification and probability calibration metrics.
-    """
+    
     y_pred = (y_prob >= threshold).astype(int)
     cm = confusion_matrix(y_true, y_pred)
     tn, fp, fn, tp = cm.ravel()
@@ -88,7 +69,6 @@ def compute_comprehensive_metrics(y_true: np.ndarray, y_prob: np.ndarray, thresh
 
 
 def plot_roc_curves(model_predictions: Dict[str, np.ndarray], y_true: np.ndarray, output_path: Path = PLOTS_DIR / "roc_curves_comparison.png"):
-    """Plot overlaid ROC curves for all models."""
     set_dark_theme()
     fig, ax = plt.subplots(figsize=(9, 7))
     
@@ -113,7 +93,6 @@ def plot_roc_curves(model_predictions: Dict[str, np.ndarray], y_true: np.ndarray
 
 
 def plot_pr_curves(model_predictions: Dict[str, np.ndarray], y_true: np.ndarray, output_path: Path = PLOTS_DIR / "pr_curves_comparison.png"):
-    """Plot overlaid Precision-Recall curves for all models."""
     set_dark_theme()
     fig, ax = plt.subplots(figsize=(9, 7))
     
@@ -139,10 +118,6 @@ def plot_pr_curves(model_predictions: Dict[str, np.ndarray], y_true: np.ndarray,
 
 
 def plot_calibration_curves(model_predictions: Dict[str, np.ndarray], y_true: np.ndarray, output_path: Path = PLOTS_DIR / "calibration_curves_comparison.png"):
-    """
-    Plot calibration curves (reliability diagram) to evaluate whether predicted probabilities
-    accurately reflect empirical real-world goal rates.
-    """
     set_dark_theme()
     fig, ax = plt.subplots(figsize=(9, 7))
     
@@ -168,7 +143,6 @@ def plot_calibration_curves(model_predictions: Dict[str, np.ndarray], y_true: np
 
 
 def plot_model_comparison_bar(val_metrics: Dict[str, Dict[str, float]], output_path: Path = PLOTS_DIR / "model_comparison_metrics.png"):
-    """Grouped bar chart comparing validation metrics across the four models."""
     set_dark_theme()
     
     model_names = list(val_metrics.keys())
@@ -212,7 +186,6 @@ def plot_model_comparison_bar(val_metrics: Dict[str, Dict[str, float]], output_p
 
 
 def plot_confusion_matrix(cm_dict: Dict[str, int], model_name: str, split_name: str, output_path: Path = PLOTS_DIR / "confusion_matrix_best_model.png"):
-    """Heatmap visualization of the confusion matrix."""
     set_dark_theme()
     cm = np.array([
         [cm_dict["true_negatives"], cm_dict["false_positives"]],

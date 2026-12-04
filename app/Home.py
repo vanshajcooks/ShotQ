@@ -1,7 +1,3 @@
-"""
-app/Home.py - ShotIQ Dashboard Entry Point & Persistent Navigation Shell
-"""
-
 import sys
 from pathlib import Path
 import streamlit as st

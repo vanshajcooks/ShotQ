@@ -1,20 +1,3 @@
-"""
-src/train.py - Model Training, Hyperparameter Validation, and Model Serialization
-
-Four Models Implemented:
-1. Logistic Regression (Baseline)
-2. Decision Tree Classifier (Interpretable)
-3. Random Forest Classifier (Ensemble)
-4. Gradient Boosting Classifier (Boosting)
-
-Enforces:
-- Identical Scikit-learn pipelines with ColumnTransformer.
-- Group-aware training on match_id.
-- Hyperparameter validation on training/validation partitions.
-- Zero tuning on the test set.
-- Model serialization with joblib.
-"""
-
 import sys
 import json
 import time
@@ -52,10 +35,6 @@ REPORTS_DIR.mkdir(parents=True, exist_ok=True)
 
 
 def define_model_pipelines() -> Dict[str, Pipeline]:
-    """
-    Constructs the end-to-end Scikit-learn pipelines for all 4 models.
-    Each pipeline encapsulates the ColumnTransformer and the classifier.
-    """
     models = {
         "Logistic Regression": Pipeline([
             ("preprocessor", build_preprocessor()),
@@ -84,10 +63,6 @@ def define_model_pipelines() -> Dict[str, Pipeline]:
 
 
 def train_and_evaluate_models() -> Tuple[Dict[str, Pipeline], Dict[str, Any], str]:
-    """
-    Trains all 4 models, evaluates on the validation split, selects the winning model,
-    and runs a single final evaluation on the held-out test split.
-    """
     print("=" * 60)
     print("SHOTIQ: PHASE 3 - MACHINE LEARNING MODEL DEVELOPMENT")
     print("=" * 60)
@@ -195,7 +170,6 @@ def train_and_evaluate_models() -> Tuple[Dict[str, Pipeline], Dict[str, Any], st
 
 
 def generate_model_report(val_metrics: Dict[str, Dict[str, float]], test_metrics: Dict[str, Any], best_model_name: str, output_path: Path = REPORTS_DIR / "model_evaluation_report.md"):
-    """Generates the comprehensive Phase 3 markdown evaluation report."""
     rows = []
     for name, m in val_metrics.items():
         rows.append(f"| **{name}** | {m['roc_auc']:.4f} | {m['pr_auc']:.4f} | {m['brier_score']:.4f} | {m['log_loss']:.4f} | {m['accuracy']:.4f} | {m['f1_score']:.4f} | {m['training_time_seconds']:.2f}s |")
